@@ -841,3 +841,45 @@ nav[role="doc-toc"] ul {
   max-width: 100%;
   height: auto;
 }
+
+/* ===================================================================
+   Phones
+   ===================================================================
+   The pixel font is as wide as it is tall, so a title set at its desktop
+   size breaks after every word or two on a phone. Below 576px the pixel
+   text is set smaller, the site name fits the top bar whole, and a post's
+   title gets the full width, with its Code button on the line beneath. */
+@media (max-width: 575.98px) {
+  .navbar-brand {
+    font-size: 0.5rem;
+    letter-spacing: 0;
+  }
+
+  .quarto-title-block .title {
+    flex: 1 1 100%;
+    font-size: 0.8rem;
+    line-height: 1.75;
+  }
+
+  .quarto-title-block > div:has(> .title) {
+    flex-wrap: wrap;
+  }
+
+  .quarto-title-block > div:has(> .title) > .code-tools-button {
+    margin: 0.2rem 0 0.9rem;
+  }
+
+  .quarto-post .listing-title,
+  .quarto-listing .listing-title {
+    font-size: 0.66rem;
+  }
+
+  #listing-listing > .list > .quarto-post:first-child {
+    padding: 1.1rem 1rem 0.4rem;
+  }
+
+  #listing-listing > .list > .quarto-post:first-child .listing-title {
+    font-size: 0.72rem;
+    line-height: 1.75;
+  }
+}
