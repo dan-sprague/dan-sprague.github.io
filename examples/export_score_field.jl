@@ -7,6 +7,8 @@
 #   assets/hero-field.png   the static background: density bands + score arrows
 #   assets/score-field.bin  the field itself, which assets/header-sim.js
 #                           integrates Langevin particles in
+# and the same pair for phones, with the wordmark as its initials:
+#   assets/hero-field-compact.png, assets/score-field-compact.bin
 #
 # Pipeline
 #   1. Rasterise the wordmark onto the grid, one pixel per grid node.
@@ -27,6 +29,15 @@ const WORDMARK = "FROM FIRST PRINCIPLES"
 # aspect; the browser reads the limits themselves out of the .bin header.
 const XLIMITS = (-5.0, 5.0)
 const YLIMITS = (-1.0, 1.0)
+
+# The banner for phones, where the full name in the 5:1 banner is a strip a
+# few millimetres high: the initials, in a smaller window, so the same
+# letterforms come out about three times as large. Its aspect
+# (xmax-xmin):(ymax-ymin) is repeated in styles.css (`.hero-sim` under
+# "Phones") and assets/header-sim.js.
+const COMPACT_WORDMARK = "FFP"
+const COMPACT_XLIMITS = (-1.6, 1.6)
+const COMPACT_YLIMITS = (-0.68, 0.68)
 
 # Grid spacing in data units. Must divide both window sides evenly.
 const H = 0.04
@@ -201,16 +212,20 @@ function render_field(path, field)
     return path
 end
 
-function main()
+function export_banner(suffix, field)
     assets = joinpath(@__DIR__, "..", "assets")
-    field = build_field()
-    write_field(joinpath(assets, "score-field.bin"), field)
-    render_field(joinpath(assets, "hero-field.png"), field)
+    write_field(joinpath(assets, "score-field$suffix.bin"), field)
+    render_field(joinpath(assets, "hero-field$suffix.png"), field)
     smax = maximum(hypot.(field.sx, field.sy))
-    println("grid ", length(field.xs), " × ", length(field.ys),
+    println("score-field$suffix: grid ", length(field.xs), " × ", length(field.ys),
         ", peak density ", round(maximum(field.u); digits = 4),
         ", max |score| ", round(smax; digits = 1),
         "  (SCORE_FORCE_MAX in assets/header-sim.js should sit just above this)")
+end
+
+function main()
+    export_banner("", build_field())
+    export_banner("-compact", build_field(COMPACT_WORDMARK; xlimits = COMPACT_XLIMITS, ylimits = COMPACT_YLIMITS))
 end
 
 abspath(PROGRAM_FILE) == @__FILE__() && main()

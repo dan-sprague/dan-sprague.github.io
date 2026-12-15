@@ -18,7 +18,6 @@
   if (!container || !bgImage || !fgCanvas) return;
 
   // Tunables — picked by eye against the rendered background.
-  const PARTICLE_COUNT = 500;
   const GAMMA = 1.1; // friction
   const TEMPERATURE_INITIAL = 0.7; // starting noise scale
   const TEMPERATURE_FINAL = 0.05; // frozen noise scale
@@ -39,10 +38,22 @@
   const reduceMotion = window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  // Two fields come out of the export script: the full wordmark, and its
+  // initials for phones, where the full name would be a thin strip. The
+  // query is the "Phones" breakpoint of styles.css, which also picks the
+  // matching background in partials/hero.html.
+  const COMPACT_QUERY = window.matchMedia("(max-width: 575.98px)");
+  // `particles`: about as many per letter in both.
+  const FIELDS = {
+    wide: { url: "assets/score-field.bin", aspect: 5.0, particles: 500 },
+    compact: { url: "assets/score-field-compact.bin", aspect: 3.2 / 1.36, particles: 110 },
+  };
+  const currentField = () => (COMPACT_QUERY.matches ? FIELDS.compact : FIELDS.wide);
+
   // The field's data aspect, (xmax-xmin):(ymax-ymin). Fixed by the export
   // script; read out of the header once the field loads, but needed for
   // layout before then.
-  let dataAspect = 5.0;
+  let dataAspect = currentField().aspect;
 
   // Where the particle canvas is on screen, in CSS pixels.
   let display = { dw: 0, dh: 0, radius: 1 };
@@ -111,8 +122,10 @@
   } else {
     window.addEventListener("resize", layout);
   }
-  // naturalWidth is 0 until the PNG decodes; re-derive the dot size then.
-  if (!bgImage.complete) bgImage.addEventListener("load", layout);
+  // naturalWidth is 0 until the PNG decodes, and changes when the screen
+  // crosses the phone breakpoint and the other background loads; re-derive
+  // the dot size then.
+  bgImage.addEventListener("load", layout);
 
   // Floor-mod (JS `%` returns negative results for negative operands, unlike
   // Julia's `mod`, which `reflect_position` relies on).
@@ -149,15 +162,29 @@
     return mag * Math.cos(2.0 * Math.PI * u2);
   }
 
-  fetch("assets/score-field.bin")
-    .then((r) => r.arrayBuffer())
-    .then(init)
-    .catch(() => {
-      // Field failed to load (offline build preview, blocked fetch, etc).
-      // The background PNG still stands on its own; just skip the particles.
-    });
+  // The running simulation's listeners and frame loop stop when this aborts:
+  // a screen that crosses the phone breakpoint (a rotated phone, a resized
+  // window) starts again in the other field.
+  let running = null;
+  function start() {
+    if (running) running.abort();
+    running = new AbortController();
+    const signal = running.signal;
+    const field = currentField();
+    dataAspect = field.aspect;
+    layout();
+    fetch(field.url)
+      .then((r) => r.arrayBuffer())
+      .then((buffer) => { if (!signal.aborted) init(buffer, signal, field.particles); })
+      .catch(() => {
+        // Field failed to load (offline build preview, blocked fetch, etc).
+        // The background PNG still stands on its own; just skip the particles.
+      });
+  }
+  start();
+  COMPACT_QUERY.addEventListener("change", start);
 
-  function init(buffer) {
+  function init(buffer, signal, PARTICLE_COUNT) {
     const view = new DataView(buffer);
     const magic = String.fromCharCode(
       view.getUint8(0), view.getUint8(1), view.getUint8(2), view.getUint8(3)
@@ -208,11 +235,11 @@
       const py = evt.clientY - rect.top - (rect.height - display.dh) / 2;
       pointerX = xmin + (px / display.dw) * (xmax - xmin);
       pointerY = ymax - (py / display.dh) * (ymax - ymin);
-    });
+    }, { signal });
     container.addEventListener("pointerleave", () => {
       pointerX = null;
       pointerY = null;
-    });
+    }, { signal });
 
     container.addEventListener("click", (evt) => {
       const rect = container.getBoundingClientRect();
@@ -241,7 +268,7 @@
         vx[k] += bx * scale;
         vy[k] += by * scale;
       }
-    });
+    }, { signal });
 
     // --- particles (structure-of-arrays, reused every frame) ---
     const px = new Float32Array(PARTICLE_COUNT);
@@ -305,6 +332,7 @@
 
     let last = null;
     function frame(t) {
+      if (signal.aborted) return;
       if (last === null) last = t;
       const dt = Math.min((t - last) / 1000, 1 / 30);
       last = t;

@@ -1,6 +1,11 @@
 <div id="hero-sim" class="hero-sim">
   <h1 class="visually-hidden">From First Principles</h1>
-  <img id="hero-sim-bg" src="assets/hero-field.png" alt="" aria-hidden="true">
+  <!-- On a phone the wordmark is its initials; the width here is the "Phones" breakpoint of styles.css
+       and COMPACT_QUERY in assets/header-sim.js. -->
+  <picture>
+    <source media="(max-width: 575.98px)" srcset="assets/hero-field-compact.png">
+    <img id="hero-sim-bg" src="assets/hero-field.png" alt="" aria-hidden="true">
+  </picture>
   <canvas id="hero-sim-particles"></canvas>
 </div>
 <script src="assets/header-sim.js" defer></script>

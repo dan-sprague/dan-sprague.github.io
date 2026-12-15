@@ -482,11 +482,18 @@ hr {
    full width. Every other item is an ordinary card.
 
    On a wide screen the listing splits in two, with the featured card on the
-   left and the older posts as compact rows on the right.
+   left and the older posts as compact rows on the right. On a phone the
+   compact rows follow the featured card (see also "Phones").
 
    "First in the list" is positional on purpose: it follows the sort order,
    and when the category filter removes items, the next match is promoted
    instead of leaving a hole. */
+
+/* Quarto's default listing rules a pale 1px line under each item, which
+   would replace the bottom edge of the card's border. */
+#listing-listing > .list > .quarto-post {
+  border-bottom: var(--pixel-border) solid var(--band-1);
+}
 
 /* --- featured: the first item, at every width --- */
 #listing-listing > .list > .quarto-post:first-child {
@@ -647,7 +654,12 @@ hr {
     grid-column: 1;
     grid-row: 1 / -1;
   }
+}
 
+/* --- compact rows: older posts beside the featured card on a wide screen,
+   and under it on a phone, where a full card each would be a screen apiece.
+   In between, they stay full cards. --- */
+@media (max-width: 575.98px), (min-width: 1200px) {
   /* Archive rows: thumbnail tile on the left; date, title and category
      stacked beside it. */
   #listing-listing > .list > .quarto-post:not(:first-child) {
@@ -848,8 +860,19 @@ nav[role="doc-toc"] ul {
    The pixel font is as wide as it is tall, so a title set at its desktop
    size breaks after every word or two on a phone. Below 576px the pixel
    text is set smaller, the site name fits the top bar whole, and a post's
-   title gets the full width, with its Code button on the line beneath. */
+   title gets the full width, with its Code button on the line beneath.
+
+   The homepage is laid out for a first screen of about 390 × 700: banner,
+   a three-line introduction, then the latest post's title and figure. The
+   older posts follow as compact rows (shared with wide screens, above). */
 @media (max-width: 575.98px) {
+  /* The wordmark as its initials (assets/hero-field-compact.png): the full
+     name would be a strip a few millimetres high. The ratio is the compact
+     field's data window in examples/export_score_field.jl. */
+  .hero-sim {
+    aspect-ratio: 3.2 / 1.36;
+  }
+
   .navbar-brand {
     font-size: 0.5rem;
     letter-spacing: 0;
@@ -874,12 +897,135 @@ nav[role="doc-toc"] ul {
     font-size: 0.66rem;
   }
 
+  /* Side gutters of 1rem instead of Quarto's 1.5em. The line names are
+     Quarto's own for this width; its column classes refer to them. */
+  #quarto-content.page-columns {
+    grid-template-columns:
+      [screen-start] 1rem
+      [screen-start-inset page-start page-start-inset body-start-outset body-start body-content-start] minmax(0, 1fr)
+      [body-content-end body-end body-end-outset page-end-inset page-end screen-end-inset] 1rem
+      [screen-end];
+  }
+
+  /* --- homepage introduction: a small portrait beside the question, the
+     description under it in smaller type --- */
+  body:has(#listing-listing) main.content {
+    margin-top: 0.8rem;
+  }
+
+  body:has(#listing-listing) .headshot-sidebar {
+    width: 60px;
+    margin: 0.2rem 0.8rem 0.2rem 0;
+  }
+
+  body:has(#listing-listing) .headshot-img {
+    border-width: 2px;
+    box-shadow: 3px 3px 0 0 var(--band-1);
+  }
+
+  body:has(#listing-listing) main.content > p {
+    font-size: 0.94rem;
+    line-height: 1.5;
+    margin-bottom: 0.5rem;
+  }
+
+  body:has(#listing-listing) main.content > p + p {
+    clear: left;
+    font-size: 0.84rem;
+    opacity: 0.72;
+  }
+
+  #listing-listing {
+    margin-top: 1rem;
+  }
+
+  /* --- featured card: badge and date share the first line; the title, the
+     graphical abstract and the blurb follow at the card's full width --- */
   #listing-listing > .list > .quarto-post:first-child {
-    padding: 1.1rem 1rem 0.4rem;
+    flex-flow: row wrap;
+    align-items: center;
+    padding: 0.9rem 0.9rem 0.2rem;
+    margin-bottom: calc(1rem + var(--pixel-drop));
+  }
+
+  #listing-listing > .list > .quarto-post:first-child .listing-title,
+  #listing-listing > .list > .quarto-post:first-child .listing-categories,
+  #listing-listing > .list > .quarto-post:first-child .listing-description,
+  #listing-listing > .list > .quarto-post:first-child .featured-figure,
+  #listing-listing > .list > .quarto-post:first-child .thumbnail {
+    flex: 0 0 100%;
+  }
+
+  #listing-listing > .list > .quarto-post:first-child::before {
+    font-size: 0.5rem;
+    margin-bottom: 0.8rem;
+  }
+
+  #listing-listing > .list > .quarto-post:first-child .metadata {
+    flex: 0 0 auto;
+    padding: 0;
+    margin: 0 0 0.8rem auto;
+  }
+
+  #listing-listing > .list > .quarto-post:first-child .metadata a {
+    border-bottom: none;
+  }
+
+  /* One author writes here; the name is on every post's own page. */
+  #listing-listing .listing-author {
+    display: none;
   }
 
   #listing-listing > .list > .quarto-post:first-child .listing-title {
     font-size: 0.72rem;
     line-height: 1.75;
+    margin-bottom: 0.3rem;
+  }
+
+  #listing-listing > .list > .quarto-post:first-child .listing-categories {
+    margin-bottom: 0.7rem;
+  }
+
+  #listing-listing > .list > .quarto-post:first-child .featured-figure,
+  #listing-listing > .list > .quarto-post:first-child .thumbnail {
+    margin-bottom: 0.8rem;
+    border-width: 2px;
+  }
+
+  /* The first figure is the graphical abstract. The rest are too small to
+     read at this width and are in the post. */
+  #listing-listing > .list > .quarto-post:first-child .featured-figure:not(:first-child) {
+    display: none;
+  }
+
+  #listing-listing > .list > .quarto-post:first-child .listing-description {
+    font-size: 0.94rem;
+    line-height: 1.55;
+    margin-bottom: 0.8rem;
+  }
+
+  /* --- older posts: the compact rows, with a smaller tile --- */
+  #listing-listing > .list > .quarto-post:not(:first-child) {
+    column-gap: 0.8rem;
+    padding: 0.7rem 0.8rem;
+    margin-bottom: calc(0.6rem + var(--pixel-drop));
+  }
+
+  #listing-listing > .list > .quarto-post:not(:first-child) .thumbnail {
+    width: 4.5rem;
+  }
+
+  #listing-listing > .list > .quarto-post:not(:first-child) .thumbnail img {
+    height: 4.5rem;
+  }
+
+  #listing-listing > .list > .quarto-post:not(:first-child) .listing-title {
+    font-size: 0.6rem;
+    line-height: 1.75;
+    margin: 0.15rem 0 0.2rem;
+  }
+
+  #listing-listing > .list > .quarto-post:not(:first-child) .listing-date {
+    font-size: 0.72rem;
   }
 }
