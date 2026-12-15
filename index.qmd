@@ -1,11 +1,21 @@
 ---
-title: "Let's Model It Out"
+title: "From First Principles"
 subtitle: "Building mathematical and computational models from first principles"
+description: "Building mathematical and computational models from first principles"
 listing:
   contents: posts
-  sort: "order asc"
-  type: default
+  sort: "date desc"
+  template: partials/home-listing.ejs.md
   categories: true
+  # The newest post is shown as the featured card. Curate that card through
+  # the post's own front matter: `description` is the blurb (shown whole,
+  # hence the long limit) and `featured-figures` lists the figures to show.
+  max-description-length: 600
+  # Partial feed: title, date and opening paragraph, linking back to the
+  # post. Full-content feeds would ship raw LaTeX, which neither feed
+  # readers nor email clients can typeset.
+  feed:
+    type: partial
 
 format:
   html:
@@ -21,8 +31,4 @@ format:
 
 What happens when we take an interesting idea, state its assumptions, derive the model, and build it ourselves?
 
-**Let's Model It Out** is an implementation-driven notebook-free blog about building mathematical and computational models from first principles.
-
-The first series, **Bayes Through Physics**, begins with a desire to watch Bayes' theorem happen as a physical process. Probability distributions become energy landscapes, Bayesian updating adds physical potentials, KL divergence becomes excess free energy, and probability moves through diffusion, least-action transport, information geometry, and eventually discrete Generative Flow Networks.
-
-Every chapter includes a Julia implementation that can be run without a notebook interface.
+**From First Principles** is an implementation-driven notebook-free blog about building mathematical and computational models from first principles.

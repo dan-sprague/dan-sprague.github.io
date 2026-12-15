@@ -1,8 +1,10 @@
 ---
 title: "Thinking Machines"
 date: 2025-02-02
+description: "Language models choose each word before knowing the rest of the reply, and the space of whole replies is far too large to search. This post asks whether the gradient of a model's log likelihood, its score function, could be used to find higher-likelihood responses."
+image: ../../assets/images/himalayas.jpeg
 categories:
-  - Statistical Modeling
+  - Language models
 ---
 
 To think before one speaks is to consider a set of possible responses and choose the one that best conveys one's intent. This is a task that most humans do intuitively and quickly, but is not something that is easily incorporated into modern AI systems. Compared to the intricacy of large language model (LLM) architectures, the methods used to sample responses from an LLM, given a prompt, are simple and heuristic driven.

@@ -1,8 +1,9 @@
 ---
 title: "The Case for Julia in Computational Biology"
 date: 2024-12-04
+description: "Python and R cover most of computational biology, but neither is both easy to write and fast on numerical and sequence data. The case for Julia rests on built-in environments for reproducible projects, fast text processing, simple multithreading and machine learning in native code."
 categories:
-  - Julia
+  - Computing
 ---
 
 Why Julia? Python excels as a general purpose programming language and as a wrapper for neural network implementations, whereas R excels at data analysis, plotting, statistics, and for its robust library of bioinformatics packages. What is missing from the computational biology toolkit is a language that is easy to write, read, while maximizing performance on numerical and sequence based data. This is the niche that Julia fills.

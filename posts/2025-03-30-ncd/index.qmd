@@ -1,8 +1,10 @@
 ---
 title: "Neighborhood Conservation Districts Suppress Housing in Cambridge, MA"
 date: 2025-03-30
+description: "Twenty-nine years of Cambridge building permits, compared across land of equal area, zoning and neighborhood. Neighborhood Conservation Districts rarely issue a permit that adds even one home in a year, and when a project removes housing, it removes about ten times as many units inside a district as outside."
+image: ../../assets/images/housing_area.jpg
 categories:
-  - Statistical Modeling
+  - Policy and housing
 ---
 
 ### tl;dr

@@ -1,6 +1,5 @@
 /.quarto/
 /_site/
-/_freeze/
 /.tools/
 /scratch/
 *_files/
@@ -9,5 +8,10 @@
 *.jl.*.cov
 *.jl.mem
 **/*.quarto_ipynb
+# Per-post cache of the Julia engine (`execute: cache: true`). Safe to delete.
+/posts/**/.cache/
 /data/*.csv
 /data/*.json
+
+# Trial runs of a post's experiment script; the real results are committed.
+/posts/**/results-trial.toml

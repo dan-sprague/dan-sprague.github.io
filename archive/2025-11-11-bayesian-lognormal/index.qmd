@@ -2,8 +2,7 @@
 title: "Bayesian Uncertainty Estimation for Small Sample LogNormal Data"
 date: 2025-11-11
 categories:
-  - Statistical Modeling
-  - Julia
+  - Statistical modeling
 ---
 
 **Summary:**

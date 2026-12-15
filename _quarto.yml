@@ -4,18 +4,29 @@ project:
   render:
     - "*.qmd"
     - "posts/**/*.qmd"
+    - "!archive/01-energy-landscapes/"
   resources:
     - "assets/**"
+    - "robots.txt"
 
 engines: [julia]
 
 author: "Dan Sprague"
 
 website:
-  # site-url: "https://letsmodelitout.com"
-  title: "Let's Model It Out"
+  # site-url drives the RSS feed, sitemap.xml, canonical links and social
+  # cards. Change it here (and in robots.txt) if the site moves to a custom
+  # domain.
+  site-url: "https://fromfirstprinciples.dev"
+  title: "From First Principles"
   description: "Building mathematical and computational models from first principles"
+  open-graph: true
+  twitter-card: true
   navbar:
+    right:
+      - icon: rss
+        href: index.xml
+        aria-label: RSS feed
     left:
       - href: index.qmd
         text: Posts
@@ -24,6 +35,7 @@ website:
 
 format:
   html:
+    canonical-url: true
     theme: darkly
     css: styles.css
     mainfont: "IBM Plex Sans"
@@ -33,6 +45,9 @@ format:
     code-fold: show
     code-tools: true
     fig-responsive: true
+    # Figures drawn by code are rendered at twice their displayed size, so
+    # they stay sharp on high-density screens.
+    fig-dpi: 192
 
 execute:
   warning: false

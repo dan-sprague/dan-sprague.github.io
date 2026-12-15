@@ -220,6 +220,18 @@ code {
 
 /* The headshot stays floated inline with the intro text at every screen size. */
 
+/* Homepage: the introduction is two short paragraphs above the posts. A
+   smaller portrait and a wider measure keep it to a few lines, so the posts
+   start higher. */
+body:has(#listing-listing) .headshot-sidebar {
+  width: 96px;
+}
+
+body:has(#listing-listing) main.content > p {
+  max-width: 46rem;
+  margin-bottom: 0.6rem;
+}
+
 /* ===================================================================
    Homepage hero
    ===================================================================
@@ -266,6 +278,17 @@ code {
   pointer-events: none;
 }
 
+/* On a wide screen the full-height field is a quarter of the window before
+   any post shows. The wordmark fills only the middle third of the field, so
+   a shallower box crops rows of arrows above and below it and leaves the
+   letters whole. Narrow screens keep the taller box: there it is short
+   already. */
+@media (min-width: 768px) {
+  .hero-sim {
+    aspect-ratio: 9 / 1;
+  }
+}
+
 /* ===================================================================
    Page titles and headings
    ===================================================================
@@ -288,6 +311,40 @@ code {
   font-family: "IBM Plex Sans", sans-serif;
   font-size: 1.05rem;
   opacity: 0.85;
+}
+
+/* The post's `description`, shown under the title as its summary. Set apart
+   as a labelled panel, so it does not read as the first paragraph of the
+   body: raised surface and ember rule, across the full width of the post's
+   column, like its figures and the rule under the author line. */
+#title-block-header .description {
+  margin: 1.2rem 0 1.4rem;
+  padding: 0.9rem 1.2rem 1rem;
+  background: var(--surface-raised);
+  border-left: var(--pixel-border) solid var(--band-3);
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: var(--band-4);
+}
+
+#title-block-header .description::before {
+  content: "Summary";
+  display: block;
+  margin-bottom: 0.55rem;
+  font-family: var(--pixel-font);
+  font-size: 0.55rem;
+  line-height: 1.8;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--band-3);
+}
+
+/* Author and date close the header: a rule under them marks where the
+   post's own text begins. */
+#title-block-header .quarto-title-meta {
+  padding-bottom: 1rem;
+  margin-bottom: 1.6rem;
+  border-bottom: 1px solid var(--surface-line);
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -416,6 +473,236 @@ hr {
 }
 
 /* ===================================================================
+   Homepage listing — featured post + archive
+   ===================================================================
+   Markup comes from partials/home-listing.ejs.md. The first item in the
+   list is the featured post: a tall card that reads like the top of a paper:
+   title, then the first of the post's `featured-figures` as a graphical
+   abstract, then the blurb, then the remaining figures, each at the card's
+   full width. Every other item is an ordinary card.
+
+   On a wide screen the listing splits in two, with the featured card on the
+   left and the older posts as compact rows on the right.
+
+   "First in the list" is positional on purpose: it follows the sort order,
+   and when the category filter removes items, the next match is promoted
+   instead of leaving a hole. */
+
+/* --- featured: the first item, at every width --- */
+#listing-listing > .list > .quarto-post:first-child {
+  flex-direction: column;
+  gap: 0;
+  padding: 1.6rem 1.8rem 0.6rem;
+}
+
+#listing-listing > .list > .quarto-post:first-child::before {
+  content: "Latest post";
+  order: 0;
+  align-self: flex-start;
+  font-family: var(--pixel-font);
+  font-size: 0.6rem;
+  line-height: 1.8;
+  text-transform: uppercase;
+  color: var(--band-0);
+  background: var(--band-3);
+  padding: 0.2rem 0.6rem;
+  margin-bottom: 1.2rem;
+}
+
+/* The figures, and the title, category and blurb inside .body, become direct
+   flex items of the card, so that `order` can put the first figure between
+   the title and the blurb. */
+#listing-listing > .list > .quarto-post:first-child .featured-figures,
+#listing-listing > .list > .quarto-post:first-child .body {
+  display: contents;
+}
+
+/* 0 badge · 2 date and author · 3 title, category · 4 first figure ·
+   5 blurb · 6 remaining figures */
+#listing-listing > .list > .quarto-post:first-child .listing-title,
+#listing-listing > .list > .quarto-post:first-child .listing-categories {
+  order: 3;
+}
+
+#listing-listing > .list > .quarto-post:first-child .listing-categories {
+  margin-bottom: 1.2rem;
+}
+
+#listing-listing > .list > .quarto-post:first-child .listing-description {
+  order: 5;
+  margin-bottom: 1.4rem;
+}
+
+#listing-listing > .list > .quarto-post:first-child .featured-figure,
+#listing-listing > .list > .quarto-post:first-child .thumbnail {
+  order: 6;
+  flex: 0 0 auto;
+  display: block;
+  margin-bottom: 1.4rem;
+  border: var(--pixel-border) solid var(--band-1);
+  background: var(--surface-raised);
+  line-height: 0;
+}
+
+#listing-listing > .list > .quarto-post:first-child .featured-figure img,
+#listing-listing > .list > .quarto-post:first-child .thumbnail img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+}
+
+#listing-listing > .list > .quarto-post:first-child .featured-figure:first-child,
+#listing-listing > .list > .quarto-post:first-child .thumbnail {
+  order: 4;
+}
+
+/* With curated figures the thumbnail would only repeat one of them; and a
+   post with neither has nothing to frame. */
+#listing-listing > .list > .quarto-post.has-figures:first-child .thumbnail,
+#listing-listing > .list > .quarto-post:first-child .thumbnail:not(:has(img)) {
+  display: none;
+}
+
+#listing-listing > .list > .quarto-post:first-child .metadata {
+  order: 2;
+  flex: 0 0 auto;
+  padding-bottom: 0.6rem;
+}
+
+#listing-listing > .list > .quarto-post:first-child .metadata a {
+  display: inline-flex;
+  gap: 1.2rem;
+}
+
+#listing-listing > .list > .quarto-post:first-child .listing-title {
+  font-size: 1.15rem;
+  line-height: 1.7;
+  margin-bottom: 0.6rem;
+}
+
+#listing-listing > .list > .quarto-post:first-child .listing-description {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  margin-top: 0;
+}
+
+#listing-listing > .list > .quarto-post:first-child .listing-description p {
+  max-width: none;
+  margin-bottom: 0;
+}
+
+/* --- every other item --- */
+#listing-listing > .list > .quarto-post:not(:first-child) .featured-figures {
+  display: none;
+}
+
+/* Descriptions are allowed to run long for the featured blurb
+   (max-description-length in index.qmd); elsewhere, cut them to three lines. */
+#listing-listing > .list > .quarto-post:not(:first-child) .listing-description {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+}
+
+/* --- wide screens: two columns --- */
+@media (min-width: 1200px) {
+  /* Quarto's page grid caps the body at ~850px, too narrow for two columns.
+     On the homepage only, swap in a wider one: content, then the margin
+     column that holds the Categories panel. */
+  body:has(#listing-listing) #quarto-content.page-columns {
+    grid-template-columns:
+      [screen-start] minmax(1.5rem, 1fr)
+      [home-content-start] minmax(0, 76rem)
+      [home-content-end] 2rem
+      [home-margin-start] 13rem
+      [home-margin-end] minmax(1.5rem, 1fr) [screen-end];
+  }
+
+  body:has(#listing-listing) #quarto-content.page-columns > main.content {
+    grid-column: home-content-start / home-content-end;
+  }
+
+  body:has(#listing-listing) #quarto-content.page-columns > #quarto-margin-sidebar {
+    grid-column: home-margin-start / home-margin-end;
+  }
+
+  #listing-listing > .list {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    /* The featured card spans every row. The trailing 1fr row soaks up its
+       extra height, so the compact rows keep their natural size instead of
+       being stretched to match it. */
+    grid-template-rows: repeat(40, min-content) 1fr;
+    column-gap: 2.25rem;
+  }
+
+  #listing-listing > .list > .quarto-post {
+    grid-column: 2;
+  }
+
+  #listing-listing > .list > .quarto-post:first-child {
+    grid-column: 1;
+    grid-row: 1 / -1;
+  }
+
+  /* Archive rows: thumbnail tile on the left; date, title and category
+     stacked beside it. */
+  #listing-listing > .list > .quarto-post:not(:first-child) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "thumb meta"
+      "thumb body";
+    column-gap: 1.1rem;
+    row-gap: 0.15rem;
+    padding: 0.9rem 1rem;
+    margin-bottom: calc(1rem + var(--pixel-drop));
+  }
+
+  #listing-listing > .list > .quarto-post:not(:first-child) .thumbnail {
+    grid-area: thumb;
+    width: 6.5rem;
+  }
+
+  #listing-listing > .list > .quarto-post:not(:first-child) .thumbnail img {
+    margin-top: 0;
+    height: 5rem;
+    object-fit: cover;
+  }
+
+  /* A post with no image gives up the tile's column. */
+  #listing-listing > .list > .quarto-post:not(:first-child) .thumbnail:not(:has(img)) {
+    display: none;
+  }
+
+  #listing-listing > .list > .quarto-post:not(:first-child) .metadata {
+    grid-area: meta;
+    padding-bottom: 0;
+  }
+
+  #listing-listing > .list > .quarto-post:not(:first-child) .metadata a {
+    border-bottom: none;
+  }
+
+  #listing-listing > .list > .quarto-post:not(:first-child) .body {
+    grid-area: body;
+  }
+
+  #listing-listing > .list > .quarto-post:not(:first-child) .listing-title {
+    font-size: 0.7rem;
+  }
+
+  #listing-listing > .list > .quarto-post:not(:first-child) .listing-description,
+  #listing-listing > .list > .quarto-post:not(:first-child) .listing-author {
+    display: none;
+  }
+}
+
+/* ===================================================================
    Links, buttons, callouts, code
    =================================================================== */
 
@@ -540,4 +827,17 @@ nav[role="doc-toc"] ul {
   .code-tools-button {
     transition: none;
   }
+}
+
+/* ===================================================================
+   Figures drawn by code
+   ===================================================================
+   The Julia engine writes each figure's size onto its <img> as width and
+   height attributes, and Quarto only makes an image responsive when it has
+   no explicit size. Without this rule a figure wider than the text column
+   (or than a phone) is clipped at the right instead of shrinking. */
+.cell-output-display img,
+.quarto-figure img.figure-img {
+  max-width: 100%;
+  height: auto;
 }

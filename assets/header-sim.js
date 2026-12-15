@@ -1,5 +1,5 @@
 // Homepage hero: particles undergoing underdamped Langevin dynamics in the
-// score field (∇log density) of "LET'S MODEL IT OUT".
+// score field (∇log density) of "FROM FIRST PRINCIPLES".
 //
 // Everything static — the magma density heatmap and the white score arrows —
 // is rendered by Makie in examples/export_score_field.jl and shipped as
@@ -23,7 +23,7 @@
   const TEMPERATURE_INITIAL = 0.7; // starting noise scale
   const TEMPERATURE_FINAL = 0.05; // frozen noise scale
   const COOLING_TIME = 30.0; // seconds over which temperature drops
-  const SCORE_FORCE_MAX = 90; // just above the exported field's max (~77.5)
+  const SCORE_FORCE_MAX = 112; // just above the exported field's max (~97.0)
   const PARTICLE_COLOR = "#5b8def"; // Makie's :cornflowerblue
   // Particle diameter in the background PNG's own pixels, scaled with the
   // image as it is laid out. 8px there matches Makie's markersize = 4.
