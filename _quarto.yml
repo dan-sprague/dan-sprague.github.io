@@ -8,6 +8,7 @@ project:
   resources:
     - "assets/**"
     - "robots.txt"
+    - "kanagrad/**"
 
 engines: [julia]
 
@@ -30,6 +31,8 @@ website:
     left:
       - href: index.qmd
         text: Posts
+      - href: apps.qmd
+        text: Apps
       - href: about.qmd
         text: About
 

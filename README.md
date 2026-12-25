@@ -5,6 +5,8 @@ An implementation-driven blog about building mathematical and computational mode
 ## Structure
 
 - `index.qmd`: home page, lists everything in `posts/`, newest first.
+- `apps.qmd`: the Apps page, one card per app.
+- `kanagrad/`: the built Kanagrad web app, served as is at `/kanagrad/`. Do not edit it here: run `tools/build-web.sh` in the Kanagrad project and replace this folder with its `dist/`.
 - `posts/`: published posts. Each has one topic as its category: Statistical modeling, Language models, Policy and housing, or Computing.
 - `archive/`: retired posts and unfinished drafts. Not listed anywhere.
 - `planning/`: notes for the shelved **Bayes Through Physics** series, including the text of its old landing page.

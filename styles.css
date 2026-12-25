@@ -715,6 +715,77 @@ hr {
 }
 
 /* ===================================================================
+   Apps page — one card per app (apps.qmd)
+   =================================================================== */
+
+.app-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.4rem;
+  margin: 1.5rem 0 calc(1.5rem + var(--pixel-drop));
+  padding: 1.4rem 1.5rem 1.6rem;
+  background: var(--surface-raised);
+  border: var(--pixel-border) solid var(--band-1);
+  box-shadow: var(--pixel-drop) var(--pixel-drop) 0 0 var(--chrome-edge);
+}
+
+main.content .app-card a.app-icon:not(.btn) {
+  flex: 0 0 auto;
+  border-bottom: none;
+}
+
+.app-icon img {
+  display: block;
+  width: 96px;
+  height: 96px;
+}
+
+main.content .app-card .app-title {
+  margin: 0 0 0.8rem;
+  padding: 0;
+  border: none;
+  font-family: var(--pixel-font);
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+main.content .app-card .app-title a:not(.btn) {
+  border-bottom: none;
+}
+
+.app-card .btn {
+  color: var(--band-0);
+  background: var(--band-3);
+}
+
+.app-card .btn:hover {
+  color: var(--band-0);
+  background: var(--band-4);
+}
+
+.app-card .app-note {
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+@media (max-width: 575.98px) {
+  .app-card {
+    gap: 0.9rem;
+    padding: 1rem;
+  }
+
+  .app-icon img {
+    width: 56px;
+    height: 56px;
+  }
+
+  main.content .app-card .app-title {
+    font-size: 0.8rem;
+  }
+}
+
+/* ===================================================================
    Links, buttons, callouts, code
    =================================================================== */
 
