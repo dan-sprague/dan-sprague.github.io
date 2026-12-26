@@ -78,11 +78,9 @@ Instantaneous hazard ([-@eq-hazard]), cumulative hazard ([-@eq-cumulative]), and
 
 To average over the effect of $z$ on $S(t)$, we marginalize out the variable via integration. Computationally, this was performed via quadrature using Simpson's method.
 
-::: {.derivation}
 $$
 S_{\mathrm{pop}}(t)=\int S_0(t\mid z)\phi(z)\,dz
 $$
-:::
 
 ![Marginal survival probability distributions from homogeneous $c=0$ to highly heterogeneous populations $c=2$.](population_survival.png){#fig-population-survival .on-paper fig-alt="Population survival against time in days for c = 0, 0.5, 1 and 2. The curves for small c lie close together; the c = 2 curve falls faster at first and has a much longer tail."}
 
