@@ -273,6 +273,31 @@ main.content .article-description {
   color: $muted;
 }
 
+// The other parts of a post's series, folded under its entry.
+main.content .series {
+  margin: 0.25rem 0 0;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: $muted;
+}
+
+.series summary {
+  width: fit-content;
+  color: $muted;
+  font-family: $mono;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.series summary:hover { color: $ink; }
+
+main.content .series ol { margin: 0.3rem 0 0; padding-left: 1.6rem; }
+
+// Undo the grid that .articles gives its own entries.
+.series li { display: list-item; margin-bottom: 0.15rem; }
+
+main.content .latest .series { margin-bottom: 1rem; }
+
 // The newest article, at the top of the writing page.
 .latest { margin-bottom: 2.6rem; }
 

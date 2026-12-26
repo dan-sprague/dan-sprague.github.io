@@ -10,6 +10,8 @@ listing:
   # Open with a preview of the newest post instead of listing it with the rest.
   template-params:
     preview: true
+    # Posts sharing a `series: "Name"` in their front matter link to each other.
+    series: true
   sort-ui: false
   filter-ui: false
   max-description-length: 600
