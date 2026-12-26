@@ -54,7 +54,7 @@ website:
 format:
   html:
     canonical-url: true
-    theme: styles.scss
+    theme: [styles.scss, article.scss]
     highlight-style: arrow
     toc: true
     # The contents list sits under the title, so an article is one column.

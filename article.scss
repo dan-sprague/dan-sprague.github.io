@@ -1,0 +1,67 @@
+/*-- scss:rules --*/
+
+// What partials/article.lua adds to a post.
+
+main.content .post-series {
+  margin: 0 0 1.2rem;
+  font-family: $mono;
+  font-size: 0.75rem;
+  color: $muted;
+}
+
+.post-series summary, .derivation summary { width: fit-content; cursor: pointer; }
+.post-series summary:hover, .derivation summary:hover { color: $ink; }
+main.content .post-series ol { margin: 0.3rem 0 0; padding-left: 1.6rem; }
+
+main.content .derivation {
+  max-width: $measure;
+  margin: 0 0 1rem;
+}
+
+.derivation summary, .figure-download {
+  font-family: $mono;
+  font-size: 0.75rem;
+}
+
+.derivation summary { color: $link; }
+.derivation[open] summary { margin-bottom: 0.6rem; }
+.figure-download { white-space: nowrap; }
+
+// Figures already drawn on the paper colour; multiplying would darken them.
+main.content img.on-paper { mix-blend-mode: normal !important; }
+
+main.content .post-nav {
+  max-width: $measure;
+  margin: 2.4rem 0 0;
+  padding-top: 0.9rem;
+  border-top: 1px solid $rule;
+  font-size: 0.88rem;
+}
+
+.post-nav p { display: flex; align-items: baseline; margin: 0 0 0.3rem; }
+
+.post-nav span {
+  flex: 0 0 5.5rem;
+  font-family: $mono;
+  font-size: 0.75rem;
+  color: $muted;
+}
+
+.citation-links a, .citation-links button {
+  margin-right: 1.2rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: $mono;
+  font-size: 0.75rem;
+  color: $link;
+  text-decoration: underline;
+}
+
+// Keywords are for search engines; the page's metadata carries them.
+#title-block-header div:has(> .keywords), #title-block-header .keywords { display: none; }
+
+main.content .quarto-float-tbl figcaption { text-align: left; }
+
+// A wide equation scrolls inside its own box. The box has to be a block for that.
+main.content span.math.display { display: block; }

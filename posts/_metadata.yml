@@ -1,0 +1,15 @@
+# Applies to every post. See "What every post gets" in README.md.
+filters:
+  # Before Quarto numbers the figures, so that captions can still be added to.
+  - path: ../partials/article.lua
+    at: pre-ast
+  - path: ../partials/caption-labels.lua
+    at: post-render
+
+# citation_* meta tags for Google Scholar and reference managers. The visible
+# citation is written by article.lua, so Quarto's own is off.
+citation:
+  type: post-weblog
+  container-title: "From First Principles"
+google-scholar: true
+appendix-cite-as: false

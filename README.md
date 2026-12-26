@@ -38,6 +38,17 @@ The wrapper uses a system Quarto installation when available and otherwise uses 
 
 The site uses Quarto's native Julia engine through `QuartoNotebookRunner.jl`; it does not require Jupyter or Python.
 
+## What every post gets
+
+`posts/_metadata.yml` runs `partials/article.lua` on every post. From the front matter it writes the BlogPosting structured data, the suggested citation with its BibTeX download, and the links to the previous and next post. `article.scss` styles all of it. In a post you can use:
+
+- `series: "Name"`: names the series above the article and, once it has two parts, links them. Parts are numbered oldest first.
+- `keywords: [...]` and `description-meta:`: for search engines only. `description` is the summary shown under the title.
+- `open-graph: image:` and `twitter-card: image:`: a 1200 x 630 preview for links, when `image` is too wide to survive cropping.
+- `::: {.derivation}`: folds the equations inside it. Add `summary="Mathematical details"` to change the label from "Derivation". Show equations that express an idea; fold the ones that establish it.
+- `![Caption](figure.png){#fig-name fig-alt="..."}`: a numbered figure, with a download link. Add `.on-paper` if it was drawn on the site's background colour, `#FDFBF7`.
+- `$$ ... $$ {#eq-name}` and `{#tbl-name}`: numbered equations and tables, cited as `@eq-name` and `@tbl-name`.
+
 ## Posts that run code
 
 A post whose figures come from code keeps that code in `{julia}` cells, so what the page shows is what ran.
