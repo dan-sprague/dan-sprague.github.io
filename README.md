@@ -46,7 +46,7 @@ The site uses Quarto's native Julia engine through `QuartoNotebookRunner.jl`; it
 - `keywords: [...]` and `description-meta:`: for search engines only. `description` is the summary shown under the title.
 - `open-graph: image:` and `twitter-card: image:`: a 1200 x 630 preview for links, when `image` is too wide to survive cropping.
 - `::: {.derivation}`: folds the equations inside it. Add `summary="Mathematical details"` to change the label from "Derivation". Show equations that express an idea; fold the ones that establish it.
-- `![Caption](figure.png){#fig-name fig-alt="..."}`: a numbered figure, with a download link. Add `.on-paper` if it was drawn on the site's background colour, `#FDFBF7`.
+- `![Caption](figure.png){#fig-name fig-alt="..."}`: a numbered figure, with a download link. Add `.on-paper` if it was drawn on the site's background colour, `#FDFBF7`. It is then kept to the width of the text.
 - `$$ ... $$ {#eq-name}` and `{#tbl-name}`: numbered equations and tables, cited as `@eq-name` and `@tbl-name`.
 
 ## Posts that run code

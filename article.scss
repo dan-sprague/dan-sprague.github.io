@@ -30,6 +30,9 @@ main.content .derivation {
 // Figures already drawn on the paper colour; multiplying would darken them.
 main.content img.on-paper { mix-blend-mode: normal !important; }
 
+// They keep to the width of the text.
+main.content figure:has(img.on-paper) { max-width: $measure; }
+
 main.content .post-nav {
   max-width: $measure;
   margin: 2.4rem 0 0;
