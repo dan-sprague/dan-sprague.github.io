@@ -22,7 +22,7 @@ code-tools: false
 body-classes: home
 ---
 
-Hello, I'm Dan. What happens when we take an interesting idea, state its assumptions, derive the model, and build it ourselves? This is where I write up the results.
+Hello, I'm Dan. What happens when we take an interesting idea, state its assumptions, derive the model, and build it ourselves? This is where I get to discuss all the things that make my friend's eyes glaze over.
 
 ## Writing {#writing}
 
