@@ -1,0 +1,473 @@
+/*-- scss:defaults --*/
+
+// Palette. The four pastels are accents only: the masthead cursor, the rule
+// under the rss link, callout edges and the footer squares.
+$paper:  #FDFBF7;
+$ink:    #34312E;
+$muted:  #817871;
+$link:   #4E6489;
+$rule:   #DBD5CC;
+$peach:  #DFAD96;
+$rose:   #D49CAF;
+$lilac:  #AAA3C8;
+$teal:   #9BB9BD;
+
+$serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+$mono:  "IBM Plex Mono", Menlo, Consolas, monospace;
+$pixel: "VT323", "IBM Plex Mono", monospace;
+
+// Widths. The column holds the masthead, figures, code and tables; running
+// text stops earlier, at about 75 characters.
+$column:  736px;
+$measure: 35rem;
+
+// Bootstrap and Quarto variables.
+$body-bg: $paper;
+$body-color: $ink;
+$link-color: $link;
+$link-hover-color: $ink;
+$link-decoration: underline;
+$font-family-sans-serif: $serif;
+$font-family-monospace: $mono;
+$headings-font-family: $serif;
+$headings-font-weight: 600;
+$headings-color: $ink;
+$h1-font-size: 1.75rem;
+$h2-font-size: 1.35rem;
+$h3-font-size: 1.12rem;
+$h4-font-size: 1rem;
+$h5-font-size: 1rem;
+$h6-font-size: 1rem;
+$font-size-root: 18px;
+$line-height-base: 1.6;
+$border-color: $rule;
+$enable-rounded: false;
+$enable-shadows: false;
+$enable-gradients: false;
+$navbar-bg: $paper;
+$navbar-fg: $link;
+$navbar-hl: $ink;
+$footer-bg: $paper;
+$footer-fg: $muted;
+$code-color: $ink;
+$code-bg: transparent;
+$code-block-bg: transparent;
+$code-block-border-left: false;
+$callout-color-note: $lilac;
+$callout-color-tip: $teal;
+$callout-color-important: $rose;
+$callout-color-warning: $peach;
+$callout-color-caution: $peach;
+
+/*-- scss:rules --*/
+
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=VT323&display=swap");
+
+// ------------------------------------------------------------ base
+
+a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.17em;
+}
+
+a:hover { text-decoration-thickness: 2px; }
+
+:focus-visible {
+  outline: 2px solid $link;
+  outline-offset: 2px;
+}
+
+::selection { background: rgba($rose, 0.35); }
+
+main.content {
+  > p, > ul, > ol, > blockquote, > section p, > section ul, > section ol,
+  > section blockquote { max-width: $measure; }
+}
+
+h2, h3, h4, h5, h6 { line-height: 1.3; }
+
+#quarto-document-content section > h2 {
+  margin-top: 2.2rem;
+  margin-bottom: 0.7rem;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+main.content h3 { margin-top: 1.7rem; }
+
+hr {
+  margin: 2rem 0;
+  border-top: 1px solid $rule;
+  opacity: 1;
+}
+
+// One centred column on every page. The line names are Quarto's own; its
+// column classes (margin notes, wide figures) refer to them.
+#quarto-content.page-columns {
+  grid-template-columns:
+    [screen-start screen-start-inset page-start] minmax(1.5rem, 1fr)
+    [page-start-inset body-start-outset body-start body-content-start] minmax(0, $column)
+    [body-content-end body-end body-end-outset page-end-inset] minmax(1.5rem, 1fr)
+    [page-end screen-end-inset screen-end];
+}
+
+// ------------------------------------------------------------ masthead
+// Quarto's navbar, set as a page heading: it scrolls away with the page and
+// never collapses into a menu.
+
+#quarto-header.fixed-top {
+  position: static;
+  transform: none;
+}
+
+// Quarto's script pads the body by the height of a fixed header.
+body { padding-top: 0 !important; }
+
+.navbar {
+  padding: 0 !important;
+  background: none;
+}
+
+.navbar .navbar-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  width: calc(100% - 3rem);
+  max-width: $column;
+  margin: 0 auto;
+  padding: 1.8rem 0 0;
+  border-bottom: 1px solid $rule;
+}
+
+.navbar .navbar-brand-container {
+  display: flex;
+  flex: 0 0 100%;
+  max-width: none;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 1rem !important;
+}
+
+.navbar .navbar-brand {
+  margin: 0;
+  padding: 0;
+  white-space: normal;
+  text-decoration: none;
+}
+
+.navbar .navbar-brand-logo { order: 2; flex: none; }
+
+.navbar .navbar-brand-logo img {
+  width: 5.1rem;
+  height: auto;
+  max-height: none;
+  padding: 0;
+}
+
+.navbar .navbar-title { display: block; }
+
+.wordmark {
+  display: block;
+  font-family: $pixel;
+  font-size: 3rem;
+  line-height: 0.9;
+  font-variant-ligatures: none;
+  color: $ink;
+}
+
+.wordmark .cursor { color: $rose; }
+
+.tagline {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.92rem;
+  line-height: 1.4;
+  color: $muted;
+}
+
+// The row of links, between two rules.
+.navbar .navbar-container::before {
+  content: "";
+  flex: 0 0 100%;
+  border-top: 1px solid $rule;
+}
+
+.navbar .navbar-brand-container { order: -1; }
+
+.navbar .navbar-nav {
+  flex-direction: row;
+  gap: 1.7rem;
+  margin-right: 0;
+}
+
+.navbar .nav-link {
+  padding: 0.5rem 0 !important;
+  font-family: $mono;
+  font-size: 0.8rem;
+  color: $link;
+  text-decoration: underline;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active { color: $ink; }
+
+.navbar .ms-auto .nav-link { text-decoration-color: $peach; text-decoration-thickness: 2px; }
+
+// Search, after the rss link.
+.navbar #quarto-search {
+  order: 30;
+  margin: 0 0 0 1rem;
+}
+
+.navbar #quarto-search button { width: auto; margin: 0; line-height: 1; }
+
+.navbar #quarto-search .aa-SubmitIcon,
+.navbar #quarto-search svg {
+  width: 0.95rem !important;
+  height: 0.95rem !important;
+}
+
+// ------------------------------------------------------------ articles list
+
+.home #title-block-header { display: none; }
+
+.home main.content { margin-top: 1.6rem; }
+
+.home main.content h2 { font-weight: 400; }
+
+.home main.content .year {
+  margin: 1.3rem 0 0.9rem;
+  font-family: $mono;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: $muted;
+}
+
+main.content .articles {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.articles li {
+  display: grid;
+  grid-template-columns: 4.6rem minmax(0, $measure);
+  align-items: baseline;
+  margin-bottom: 1.1rem;
+}
+
+.article-date {
+  font-family: $mono;
+  font-size: 0.75rem;
+  color: $muted;
+}
+
+.article-title { line-height: 1.4; }
+
+main.content .article-description {
+  margin: 0.1rem 0 0;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: $muted;
+}
+
+// ------------------------------------------------------------ article header
+
+#title-block-header { margin-bottom: 1.6rem; }
+
+.quarto-title-block .title {
+  margin-bottom: 0.4rem;
+  line-height: 1.25;
+}
+
+#title-block-header .description {
+  margin: 0.6rem 0;
+  max-width: $measure;
+  font-size: 0.92rem;
+  color: $muted;
+}
+
+#title-block-header .description p { margin: 0; }
+
+.quarto-title-meta,
+.quarto-categories,
+.quarto-title-block .quarto-category {
+  font-family: $mono;
+  font-size: 0.75rem;
+  color: $muted;
+}
+
+#title-block-header.quarto-title-block.default .quarto-title-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.4rem;
+  margin: 0;
+}
+
+#title-block-header .quarto-title-meta p { margin: 0; font-size: 0.75rem; }
+
+// "Author" and "Published" stay for screen readers; a name and a date need no label.
+.quarto-title-meta-heading {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+// Pages without a date (Apps, About) need no byline.
+#title-block-header .quarto-title-meta:not(:has(.date)) { display: none !important; }
+
+#title-block-header .quarto-categories { margin: 0 0 0.4rem; }
+
+#title-block-header .quarto-categories .quarto-category {
+  padding: 0;
+  font-size: 0.75rem;
+  text-transform: lowercase;
+  opacity: 1;
+  border: 0;
+  border-radius: 0;
+}
+
+.code-tools-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: $mono;
+  font-size: 0.75rem;
+  color: $link;
+  text-decoration: underline;
+}
+
+// ------------------------------------------------------------ contents list
+
+nav[role="doc-toc"],
+#TOC {
+  display: block; // Quarto hides it on phones
+  margin: 0 0 2rem;
+  padding: 0.9rem 0;
+  border-top: 1px solid $rule;
+  border-bottom: 1px solid $rule;
+  font-size: 0.88rem;
+}
+
+nav[role="doc-toc"] > h2 {
+  margin: 0 0 0.3rem !important;
+  padding: 0;
+  border: 0;
+  font-family: $mono;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: $muted;
+}
+
+nav[role="doc-toc"] ul { margin: 0; padding-left: 1.2rem; list-style: none; }
+nav[role="doc-toc"] > ul { padding-left: 0; }
+
+// ------------------------------------------------------------ figures, tables, code
+
+// The Julia engine writes each figure's size onto its <img>, and Quarto only
+// makes an image responsive when it has no explicit size.
+.cell-output-display img,
+.quarto-figure img.figure-img,
+main.content img {
+  max-width: 100%;
+  height: auto;
+}
+
+figcaption,
+.figure-caption,
+.quarto-float-caption,
+caption {
+  max-width: $measure;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: $muted;
+  text-align: left;
+}
+
+// Older plots were saved on white; this lets the paper show through.
+main.content :not(.cell-output-display) > :is(p, figure, div) > img:not(.portrait, .app-icon) { mix-blend-mode: multiply; }
+.cell img { mix-blend-mode: normal !important; }
+
+main.content table { font-size: 0.86rem; }
+
+// A wide table or equation scrolls inside its own box, not the page.
+main.content table { display: block; overflow-x: auto; border: 0; --bs-table-striped-bg: transparent; }
+mjx-container[display="true"], .katex-display, .math.display { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
+
+code, pre { font-size: 0.78rem; }
+
+p code, li code, td code { font-size: 0.86em; }
+
+div.sourceCode, pre:not(.sourceCode) {
+  padding: 0.7rem 0.9rem;
+  border: 1px solid $rule;
+  overflow-x: auto;
+}
+
+div.sourceCode pre { margin: 0; padding: 0; border: 0; line-height: 1.5; }
+
+pre.sourceCode code span {
+  color: $ink;
+  &.kw, &.cf, &.im, &.dt, &.bu { color: $link; }
+  &.st, &.ch, &.ss, &.vs { color: #8C5468; }
+  &.dv, &.fl, &.bn, &.cn { color: #8A5A3F; }
+  &.co, &.do, &.an { color: #766D66; font-style: italic; }
+}
+
+.callout.callout-style-default {
+  border: 0;
+  border-left: 2px solid;
+  .callout-header { background: none !important; opacity: 1; }
+}
+
+// ------------------------------------------------------------ about, apps
+
+.portrait { float: right; width: 8rem; margin: 0.3rem 0 1rem 1.5rem; }
+.app-icon { float: right; width: 4rem; margin: 0.3rem 0 1rem 1.5rem; }
+
+// ------------------------------------------------------------ footer
+
+.nav-footer {
+  max-width: $column;
+  width: calc(100% - 3rem);
+  margin: 3rem auto 0;
+  padding: 0.8rem 0 2rem !important;
+  border-top: 1px solid $rule;
+  font-family: $mono;
+  font-size: 0.75rem;
+  align-items: center;
+}
+
+.nav-footer a { color: $link; text-decoration: underline; }
+.nav-footer a + a { margin-left: 1rem; }
+.nav-footer p { margin: 0; }
+.nav-footer .nav-footer-left,
+.nav-footer .nav-footer-right { padding: 0; font-size: 0.75rem; }
+
+.swatches { display: inline-flex; gap: 4px; }
+.swatches i { width: 9px; height: 9px; }
+.swatches i:nth-child(1) { background: $peach; }
+.swatches i:nth-child(2) { background: $rose; }
+.swatches i:nth-child(3) { background: $lilac; }
+.swatches i:nth-child(4) { background: $teal; }
+
+// ------------------------------------------------------------ phones
+
+@media (max-width: 575.98px) {
+  :root { font-size: 17px; }
+  .navbar #quarto-search { margin-left: 0.8rem; }
+  .nav-footer { flex-direction: row; flex-wrap: nowrap; }
+  .nav-footer .nav-footer-center { display: none; }
+  .nav-footer .nav-footer-left { flex: 1; margin: 0; text-align: left; }
+  .nav-footer .nav-footer-right { flex: none; margin: 0; }
+  .navbar .navbar-container { padding-top: 1.1rem; }
+  .navbar .navbar-nav { gap: 0.95rem; }
+  .wordmark { font-size: clamp(1.3rem, 7.4vw, 2.6rem); }
+  .tagline { font-size: 0.84rem; }
+  .navbar .navbar-brand-logo img { width: 3.4rem; }
+  .articles li { grid-template-columns: 3.9rem minmax(0, 1fr); }
+  .portrait { width: 6rem; }
+}

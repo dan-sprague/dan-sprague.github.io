@@ -5,7 +5,9 @@ An implementation-driven blog about building mathematical and computational mode
 ## Structure
 
 - `index.qmd`: home page, lists everything in `posts/`, newest first.
-- `apps.qmd`: the Apps page, one card per app.
+- `apps.qmd`: the Apps page, one section per app.
+- `styles.scss`: the theme: palette, type and layout. The masthead and footer are Quarto's navbar and page footer, configured in `_quarto.yml`.
+- `partials/home-listing.ejs.md`: the homepage list, grouped by year. It shows the first sentence of each post's `description`.
 - `kanagrad/`: the built Kanagrad web app, served as is at `/kanagrad/`. Do not edit it here: run `tools/build-web.sh` in the Kanagrad project and replace this folder with its `dist/`.
 - `posts/`: published posts. Each has one topic as its category: Statistical modeling, Language models, Policy and housing, or Computing.
 - `archive/`: retired posts and unfinished drafts. Not listed anywhere.

@@ -114,7 +114,7 @@ Both the stick-breaking and Sparsemax models induce significant sparsity into th
 #| label: fig-scores
 #| echo: false
 #| fig-cap: "Left: the effective number of clusters, the exponential of the entropy of the weights. Right: the adjusted Rand index of the labels against the generating components. For the three models both are computed within each posterior draw and averaged."
-#| fig-alt: "Four dot plots in a two by two grid: effective number of clusters and adjusted Rand index, for well separated and for overlapping data. Each row is a method, each dot one simulated dataset, and a white bar marks the mean. Dashed lines mark the truth, three clusters and an index of one."
+#| fig-alt: "Four dot plots in a two by two grid: effective number of clusters and adjusted Rand index, for well separated and for overlapping data. Each row is a method, each dot one simulated dataset, and a dark bar marks the mean. Dashed lines mark the truth, three clusters and an index of one."
 scores_figure(results)
 ```
 

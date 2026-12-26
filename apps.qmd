@@ -7,14 +7,12 @@ code-tools: false
 
 Small apps that run in the browser.
 
-```{=html}
-<article class="app-card">
-  <a class="app-icon" href="kanagrad/" tabindex="-1" aria-hidden="true"><img src="kanagrad/icon-192.png" alt="" width="96" height="96"></a>
-  <div>
-    <h2 class="app-title listing-title"><a href="kanagrad/">Kanagrad</a></h2>
-    <p>A hiragana and katakana trainer that experiments on its own difficulty settings. It uses spaced repetition, measures how each setting changes how fast you learn, and adapts to you.</p>
-    <p class="app-note">Progress is saved only in your browser. To install it on an iPhone, open it in Safari and choose Share, then Add to Home Screen.</p>
-    <a class="btn btn-primary" href="kanagrad/">Open Kanagrad</a>
-  </div>
-</article>
-```
+## [Kanagrad](kanagrad/)
+
+![](kanagrad/icon-192.png){.app-icon fig-alt=""}
+
+A hiragana and katakana trainer that experiments on its own difficulty settings. It uses spaced repetition, measures how each setting changes how fast you learn, and adapts to you.
+
+Progress is saved only in your browser. To install it on an iPhone, open it in Safari and choose Share, then Add to Home Screen.
+
+[Open Kanagrad](kanagrad/)

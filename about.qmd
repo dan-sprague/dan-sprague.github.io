@@ -1,6 +1,10 @@
 ---
 title: "About"
+toc: false
+code-tools: false
 ---
+
+![](assets/images/headshot_cropped.jpg){.portrait fig-alt="Dan Sprague"}
 
 **From First Principles** is an implementation-driven blog about building mathematical and computational models from first principles.
 

@@ -1,112 +1,37 @@
 <%
-// Homepage listing. Same markup as Quarto's default listing (so the category
-// filter and the existing card styles keep working), plus one addition: a
-// post may list `featured-figures` in its front matter, and those are shown
-// when the post is the featured (first) card. See "Homepage listing" in
-// styles.css for the layout.
+// Homepage listing: articles grouped by year, newest first. Each entry is a
+// date, a linked title and one line of description.
 //
-//   featured-figures:
-//     - ../../assets/images/example/overview.png
-//     - ../../assets/images/example/result.png
+// Dates arrive already formatted by `date-format` in index.qmd ("2025 Apr 02"),
+// so the year is the first word and the rest is what is shown.
 //
-// Paths are written as they would be inside the post, relative to its folder.
-//
-// The small thumbnail comes from the post's `image`. A custom template does
-// not get Quarto's automatic "first image in the post" fallback, so a post
-// without `image` simply has no thumbnail.
+// The line of description is the first sentence of the post's `description`.
+// The whole of it appears on the post itself and in the RSS feed.
+const firstSentence = (text) => (text.match(/^.*?[.?!](?=\s|$)/s) || [text])[0];
 
-// Resolve a post-relative path against the post's own URL.
-const resolve = (item, src) => {
-  if (/^([a-z]+:)?\/\//i.test(src) || src.startsWith("/")) return src;
-  const parts = item.path.split("/").slice(0, -1);
-  for (const part of src.split("/")) {
-    if (part === "..") parts.pop();
-    else if (part !== ".") parts.push(part);
-  }
-  return parts.join("/");
-};
-
-const figuresOf = (item) => {
-  const listed = item["featured-figures"];
-  if (!listed) return [];
-  return (Array.isArray(listed) ? listed : [listed]).map((src) => resolve(item, String(src)));
-};
-
-const categoryId = (category) => btoa(encodeURIComponent(category));
+const years = [];
+for (const item of items) {
+  const [year, ...day] = String(item.date).split(" ");
+  if (!years.length || years[years.length - 1].year !== year) years.push({ year, posts: [] });
+  years[years.length - 1].posts.push({ item, day: day.join(" ") });
+}
 %>
 
-::: {.list .quarto-listing-default}
-
-<% for (const item of items) { %>
-<% const figures = figuresOf(item); %>
-
-::: {.quarto-post .image-right <%= figures.length ? ".has-figures" : "" %> <%= metadataAttrs(item) %>}
+<% for (const { year, posts } of years) { %>
 
 ```{=html}
-<div class="thumbnail"><a href="<%- item.path %>" class="no-external">
-<% if (item.image) { %>
-<img loading="lazy" src="<%- item.image %>" class="thumbnail-image card-img" alt="<%- item['image-alt'] || '' %>">
-<% } %>
-</a></div>
-```
-
-::: {.body}
-
-<h3 class="no-anchor listing-title"><a href="<%- item.path %>" class="no-external"><%= item.title %></a></h3>
-
-<% if (item.categories) { %>
-
-```{=html}
-<div class="listing-categories">
-<% for (const category of item.categories) { %>
-<div class="listing-category" onclick="window.quartoListingCategory('<%= categoryId(category) %>'); return false;"><%= category %></div>
-<% } %>
+<h3 class="year no-anchor"><%= year %></h3>
+<ul class="articles">
+<% for (const { item, day } of posts) { %>
+<li>
+<span class="article-date"><%= day %></span>
+<div>
+<a class="article-title no-external" href="<%- item.path %>"><%= item.title %></a>
+<% if (item.description) { %><p class="article-description"><%= firstSentence(item.description) %></p><% } %>
 </div>
+</li>
+<% } %>
+</ul>
 ```
 
 <% } %>
-
-<% if (item.description) { %>
-
-```{=html}
-<div class="delink listing-description"><a href="<%- item.path %>" class="no-external">
-```
-
-<%= item.description %>
-
-```{=html}
-</a></div>
-```
-
-<% } %>
-
-:::
-
-::: {.metadata}
-
-```{=html}
-<a href="<%- item.path %>" class="no-external">
-<% if (item.date) { %><div class="listing-date"><%= item.date %></div><% } %>
-<% if (item.author) { %><div class="listing-author"><%= item.author %></div><% } %>
-</a>
-```
-
-:::
-
-<% if (figures.length) { %>
-
-```{=html}
-<div class="featured-figures">
-<% for (const src of figures) { %>
-<a href="<%- item.path %>" class="no-external featured-figure"><img loading="lazy" src="<%- src %>" alt=""></a>
-<% } %>
-</div>
-```
-
-<% } %>
-
-:::
-
-<% } %>
-
-:::

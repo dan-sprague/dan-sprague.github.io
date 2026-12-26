@@ -23,28 +23,45 @@ website:
   description: "Building mathematical and computational models from first principles"
   open-graph: true
   twitter-card: true
+  # The masthead: site name and tagline on the left, wireframe on the right,
+  # links beneath. Laid out in styles.scss.
   navbar:
-    right:
-      - icon: rss
-        href: index.xml
-        aria-label: RSS feed
+    title: "[from first principles[_]{.cursor}]{.wordmark} [Building mathematical and computational models]{.tagline}"
+    logo: assets/wireframe.svg
+    logo-alt: "Home page"
+    collapse: false
+    pinned: true
     left:
       - href: index.qmd
-        text: Posts
+        text: home
+      - href: /#writing
+        text: writing
       - href: apps.qmd
-        text: Apps
+        text: apps
       - href: about.qmd
-        text: About
+        text: about
+    right:
+      - href: index.xml
+        text: rss
+  search:
+    type: overlay
+  page-footer:
+    border: false
+    left: "[github](https://github.com/dan-sprague) [rss](/index.xml)"
+    right: |
+      <span class="swatches" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
 
 format:
   html:
     canonical-url: true
-    theme: darkly
-    css: styles.css
-    mainfont: "IBM Plex Sans"
-    monofont: "IBM Plex Mono"
-    linkcolor: "#ff8a3d"
+    theme: styles.scss
+    highlight-style: arrow
     toc: true
+    # The contents list sits under the title, so an article is one column.
+    toc-location: body
+    toc-title: "Contents"
+    grid:
+      body-width: 736px
     code-fold: show
     code-tools: true
     fig-responsive: true

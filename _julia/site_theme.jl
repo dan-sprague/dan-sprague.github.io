@@ -5,8 +5,7 @@
 #     include("../../_julia/site_theme.jl")
 #     set_theme!(site_theme())
 #
-# The colours follow styles.css, so a figure sits on the page like any other
-# raised block. If the site palette changes, change it here too, then delete
+# The colours follow styles.scss, so a figure sits directly on the page. If the site palette changes, change it here too, then delete
 # `_freeze/` and re-render: `freeze: auto` only notices edits to the post itself.
 
 using CairoMakie
@@ -18,21 +17,21 @@ using CairoMakie
 # Resolution comes from `fig-dpi` in _quarto.yml.
 CairoMakie.enable_only_mime!("png")
 
-# Chrome, from styles.css.
-const SITE_SURFACE = "#0b0b12"   # --surface-raised: figure and axis background
-const SITE_INK     = "#E8E6E1"   # --text-body: titles
-const SITE_INK_2   = "#9c9c9c"   # axis labels, tick labels, legends
-const SITE_GRID    = "#26263a"   # --surface-line: gridlines
-const SITE_AXIS    = "#474747"   # spines and ticks
+# Chrome, from styles.scss.
+const SITE_SURFACE = "#FDFBF7"   # $paper: figure and axis background
+const SITE_INK     = "#34312E"   # $ink: titles
+const SITE_INK_2   = "#6F6760"   # axis labels, tick labels, legends
+const SITE_GRID    = "#EAE5DC"   # a lighter $rule: gridlines
+const SITE_AXIS    = "#C4BBB0"   # spines and ticks
 
-# Categorical series colours for a dark surface, to be used in this order.
+# Categorical series colours for the light surface, to be used in this order.
 # The order clears colour-vision-deficiency separation for neighbours (bars,
 # stacked segments, lines). Only the first three are safe when every pair can
 # meet, as in a scatter: past three, give the rest SITE_OTHER and a marker.
-const SITE_SERIES = ["#338ced", "#e76624", "#00a888", "#d28e05", "#e24d8b"]
-const SITE_OTHER  = "#9c9c9c"
+const SITE_SERIES = ["#257de0", "#e0621f", "#0b8f74", "#c08200", "#d8417f"]
+const SITE_OTHER  = "#857D76"
 
-# Continuous data uses magma, the colormap behind the site's banner.
+# Continuous data uses magma.
 const SITE_COLORMAP = :magma
 
 function site_theme()
