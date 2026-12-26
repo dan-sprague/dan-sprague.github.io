@@ -22,7 +22,9 @@ code-tools: false
 body-classes: home
 ---
 
-Hello, I'm Dan. What happens when we take an interesting idea, state its assumptions, derive the model, and build it ourselves? This is where I get to discuss all the things that make my friend's eyes glaze over.
+Hello, I'm Dan. This site is where I take problems that interest me, however small, and work through them from first principles. It is also a statement of value that human understanding still matters.
+
+"What I cannot build, I do not understand" - Richard Feynman
 
 ## Writing {#writing}
 
