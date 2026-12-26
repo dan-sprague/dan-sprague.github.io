@@ -34,7 +34,7 @@ website:
     left:
       - href: index.qmd
         text: home
-      - href: /#writing
+      - href: writing.qmd
         text: writing
       - href: apps.qmd
         text: apps

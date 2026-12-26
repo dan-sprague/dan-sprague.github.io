@@ -1,0 +1,22 @@
+---
+title: "Writing"
+description-meta: "Articles from From First Principles, newest first"
+listing:
+  id: articles
+  contents: posts
+  sort: "date desc"
+  date-format: "YYYY MMM DD"
+  template: partials/home-listing.ejs.md
+  # Open with a preview of the newest post instead of listing it with the rest.
+  template-params:
+    preview: true
+  sort-ui: false
+  filter-ui: false
+  max-description-length: 600
+toc: false
+code-tools: false
+body-classes: writing
+---
+
+::: {#articles}
+:::

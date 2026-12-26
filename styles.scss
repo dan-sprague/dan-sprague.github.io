@@ -233,9 +233,10 @@ body { padding-top: 0 !important; }
 
 .home main.content { margin-top: 1.6rem; }
 
-.home main.content h2 { font-weight: 400; }
+.home main.content h2,
+.writing main.content h2 { font-weight: 400; }
 
-.home main.content .year {
+main.content .year {
   margin: 1.3rem 0 0.9rem;
   font-family: $mono;
   font-size: 0.75rem;
@@ -270,6 +271,28 @@ main.content .article-description {
   font-size: 0.84rem;
   line-height: 1.45;
   color: $muted;
+}
+
+// The newest article, at the top of the writing page.
+.latest { margin-bottom: 2.6rem; }
+
+.latest-date {
+  margin-bottom: 0.3rem;
+  font-family: $mono;
+  font-size: 0.75rem;
+  color: $muted;
+}
+
+main.content .latest h2 {
+  margin-top: 0;
+  padding-bottom: 0;
+  border-bottom: 0;
+  line-height: 1.3;
+}
+
+.latest-image {
+  display: block;
+  margin: 1.4rem 0;
 }
 
 // ------------------------------------------------------------ article header

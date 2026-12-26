@@ -1,21 +1,43 @@
 <%
-// Homepage listing: articles grouped by year, newest first. Each entry is a
-// date, a linked title and one line of description.
+// The list of articles on the homepage and the writing page: grouped by year,
+// newest first. Each entry is a date, a linked title and one line of description.
 //
-// Dates arrive already formatted by `date-format` in index.qmd ("2025 Apr 02"),
+// With `template-params: preview: true` (writing.qmd) the newest article comes
+// first on its own, with its whole description and its image.
+//
+// Dates arrive already formatted by the page's `date-format` ("2025 Apr 02"),
 // so the year is the first word and the rest is what is shown.
 //
 // The line of description is the first sentence of the post's `description`.
 // The whole of it appears on the post itself and in the RSS feed.
 const firstSentence = (text) => (text.match(/^.*?[.?!](?=\s|$)/s) || [text])[0];
 
+const preview = typeof templateParams !== "undefined" && templateParams?.preview;
+const latest = preview ? items[0] : undefined;
+
 const years = [];
-for (const item of items) {
+for (const item of latest ? items.slice(1) : items) {
   const [year, ...day] = String(item.date).split(" ");
   if (!years.length || years[years.length - 1].year !== year) years.push({ year, posts: [] });
   years[years.length - 1].posts.push({ item, day: day.join(" ") });
 }
 %>
+
+<% if (latest) { %>
+
+```{=html}
+<article class="latest">
+<p class="latest-date">Latest, <%= latest.date %></p>
+<h2 class="no-anchor"><a class="no-external" href="<%- latest.path %>"><%= latest.title %></a></h2>
+<% if (latest.description) { %><p><%= latest.description %></p><% } %>
+<% if (latest.image) { %><a class="latest-image no-external" href="<%- latest.path %>" tabindex="-1" aria-hidden="true"><img src="<%- latest.image %>" alt=""></a><% } %>
+<p><a class="no-external" href="<%- latest.path %>">Read the article</a></p>
+</article>
+```
+
+## More writing
+
+<% } %>
 
 <% for (const { year, posts } of years) { %>
 
