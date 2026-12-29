@@ -15,7 +15,7 @@ An implementation-driven blog about building mathematical and computational mode
 - `archive/`: retired posts and unfinished drafts. Not listed anywhere.
 - `planning/`: notes for the shelved **Bayes Through Physics** series, including the text of its old landing page.
 - `_julia/site_theme.jl`: the Makie theme shared by every post that draws its own figures.
-- `_freeze/`: the stored results of executed posts. Commit it.
+- `_freeze/`: the stored results of executed posts. Commit it: the deploy has no Julia and fails without them.
 
 ## Local development
 

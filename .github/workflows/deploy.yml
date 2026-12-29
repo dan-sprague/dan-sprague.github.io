@@ -20,15 +20,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: julia-actions/setup-julia@v2
-        with:
-          version: "1.12"
-
       - uses: quarto-dev/quarto-actions/setup@v2
 
-      - name: Install Julia dependencies
-        run: julia --project=. -e 'using Pkg; Pkg.instantiate()'
-
+      # Posts that run code are built from their stored results in _freeze/.
       - name: Render Quarto site
         run: quarto render
 
