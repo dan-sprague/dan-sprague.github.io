@@ -1,8 +1,10 @@
 -- Adds to every post, from its front matter:
 --   * BlogPosting structured data and og:type
---   * a line naming its series, linking the other parts once there are any
+--   * a line naming its series, linking the series' page if it has one and the
+--     other parts once there are any
 --   * a suggested citation with a BibTeX download and a copy-link button
---   * links to the previous and next post
+--   * links to the previous and next part of its series, or to the previous
+--     and next post if it has no other parts
 -- and, where the post uses them:
 --   * `::: {.derivation}` becomes a block that opens on click. Its label is
 --     "Derivation" unless the div has a `summary` attribute.
@@ -33,7 +35,7 @@ end
 
 local function html(s) return pandoc.RawBlock("html", s) end
 
-local root = quarto.project.directory
+local root = quarto.project.directory or path.join({path.directory(quarto.doc.input_file), "..", ".."})
 local site = pandoc.read("---\n" .. read_file(path.join({root, "_quarto.yml"})) .. "\n---\n", "markdown").meta
 local site_url = str(site.website["site-url"]):gsub("/$", "")
 local site_name = str(site.website.title)
@@ -90,6 +92,13 @@ local function structured_data(post, url)
   return '<meta property="og:type" content="article">\n<script type="application/ld+json">' .. json .. "</script>"
 end
 
+-- The series' name, linked to series/<name-in-lower-case-with-hyphens>.qmd if it exists.
+local function series_name(name)
+  local slug = name:lower():gsub("[^a-z0-9]+", "-"):gsub("^%-", ""):gsub("%-$", "")
+  if not read_file(path.join({root, "series", slug .. ".qmd"})) then return esc(name) end
+  return ('<a class="no-external" href="../../series/%s.html">%s</a>'):format(slug, esc(name))
+end
+
 local function series_line(post, posts)
   if not post.series then return nil end
   local parts, at = {}, 0
@@ -100,7 +109,7 @@ local function series_line(post, posts)
     end
   end
   if #parts < 2 then
-    return html(('<p class="post-series">Series: %s</p>'):format(esc(post.series)))
+    return html(('<p class="post-series">Series: %s</p>'):format(series_name(post.series)))
   end
   local rows = {}
   for _, p in ipairs(parts) do
@@ -109,7 +118,7 @@ local function series_line(post, posts)
       or ("<li>%s</li>"):format(link(p)))
   end
   return html(('<details class="post-series"><summary>Series: %s, part %d of %d</summary><ol>%s</ol></details>')
-    :format(esc(post.series), at, #parts, table.concat(rows)))
+    :format(series_name(post.series), at, #parts, table.concat(rows)))
 end
 
 local function citation(post, url)
@@ -118,7 +127,7 @@ local function citation(post, url)
   local key = family:lower() .. year .. post.slug:gsub("^[%d%-]+", ""):match("^[^%-]+")
   local bib = ("@online{%s,\n  author = {%s, %s},\n  title = {{%s}},\n  journal = {%s},\n  date = {%s-%s-%s},\n  year = {%s},\n  url = {%s},\n  langid = {en}\n}\n")
     :format(key, family, given, post.title:gsub("([&%%#_])", "\\%1"), site_name, year, month, day, year, url)
-  local data = bib:gsub("[^%w%-%._~]", function(c)
+  local data = bib:gsub("[^A-Za-z0-9%-%._~]", function(c)
     return (c:gsub(".", function(b) return ("%%%02X"):format(b:byte()) end))
   end)
   return {
@@ -131,14 +140,20 @@ local function citation(post, url)
 end
 
 local function neighbours(post, posts)
+  local parts = {}
+  for _, p in ipairs(posts) do
+    if post.series and p.series == post.series then table.insert(parts, p) end
+  end
+  local unit = ""
+  if #parts > 1 then posts, unit = parts, " part" end
   local at
   for i, p in ipairs(posts) do if p.slug == post.slug then at = i end end
   local before, after = posts[at - 1], posts[at + 1]
   if not (before or after) then return nil end
   local out = {}
-  if before then table.insert(out, '<p><span>Previous</span> ' .. link(before, "prev") .. "</p>") end
-  if after then table.insert(out, '<p><span>Next</span> ' .. link(after, "next") .. "</p>") end
-  return html('<nav class="post-nav" aria-label="Other articles">' .. table.concat(out) .. "</nav>")
+  if before then table.insert(out, '<p><span>Previous' .. unit .. '</span> ' .. link(before, "prev") .. "</p>") end
+  if after then table.insert(out, '<p><span>Next' .. unit .. '</span> ' .. link(after, "next") .. "</p>") end
+  return html('<nav class="post-nav" aria-label="Previous and next">' .. table.concat(out) .. "</nav>")
 end
 
 local function derivation(div)

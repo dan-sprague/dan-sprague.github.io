@@ -1,0 +1,26 @@
+---
+title: "Statistical modeling"
+description-meta: "Articles on From First Principles in the category Statistical modeling"
+# Publishes /feeds/statistical-modeling.xml: every post whose categories include "Statistical modeling".
+listing:
+  id: articles
+  contents: "../posts/*/index.qmd"
+  include:
+    categories: "Statistical modeling"
+  sort: "date desc"
+  date-format: "YYYY MMM DD"
+  template: ../partials/home-listing.ejs.md
+  sort-ui: false
+  filter-ui: false
+  max-description-length: 600
+  feed:
+    type: partial
+    title: "From First Principles: Statistical modeling"
+    description: "Articles in the category Statistical modeling"
+toc: false
+code-tools: false
+search: false
+---
+
+::: {#articles}
+:::

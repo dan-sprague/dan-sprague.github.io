@@ -1,0 +1,39 @@
+<!-- After a reader follows a link to an equation, figure or table, offers the way
+     back, beside or just below it. It goes once the link they followed is on screen again. -->
+<button type="button" class="go-back" hidden>&larr; go back</button>
+<script>
+// Quarto takes index.html out of every link. Take it out of the address too, or
+// links within the page would load it again.
+if (location.protocol !== "file:")
+  history.replaceState(history.state, "", location.href.replace(/\/index\.html(?=[?#]|$)/, "/"));
+
+(() => {
+  const button = document.querySelector(".go-back");
+  const trail = [];
+  const onScreen = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      onScreen.unobserve(target);
+      trail.splice(trail.indexOf(target), 1);
+    }
+    button.hidden = !trail.length;
+    if (!trail.length) return;
+    const place = document.getElementById(trail.at(-1).hash.slice(1));
+    // article.scss puts it in the margin where there is room.
+    if (getComputedStyle(button).position === "absolute") place.before(button);
+    else place.after(button);
+  });
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest("a.quarto-xref");
+    if (!link || link.closest(".tippy-box") || event.metaKey || event.ctrlKey || event.shiftKey) return;
+    // Wait for the page to have jumped.
+    setTimeout(() => { trail.push(link); onScreen.observe(link); }, 100);
+  });
+  button.addEventListener("click", () => {
+    const link = trail.at(-1);
+    button.hidden = true;
+    link.focus({ preventScroll: true });
+    link.scrollIntoView({ block: "center" });
+  });
+})();
+</script>

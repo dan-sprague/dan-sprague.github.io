@@ -16,10 +16,9 @@ $serif: "Source Serif 4", Georgia, "Times New Roman", serif;
 $mono:  "IBM Plex Mono", Menlo, Consolas, monospace;
 $pixel: "VT323", "IBM Plex Mono", monospace;
 
-// Widths. The column holds the masthead, figures, code and tables; running
-// text stops earlier, at about 75 characters.
+// Widths. Running text fills the column, level with the rules.
 $column:  736px;
-$measure: 35rem;
+$measure: $column;
 
 // Bootstrap and Quarto variables.
 $body-bg: $paper;
@@ -273,6 +272,31 @@ main.content .article-description {
   color: $muted;
 }
 
+// The other parts of a post's series, folded under its entry.
+main.content .series {
+  margin: 0.25rem 0 0;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: $muted;
+}
+
+.series summary {
+  width: fit-content;
+  color: $muted;
+  font-family: $mono;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.series summary:hover { color: $ink; }
+
+main.content .series ol { margin: 0.3rem 0 0; padding-left: 1.6rem; }
+
+// Undo the grid that .articles gives its own entries.
+.series li { display: list-item; margin-bottom: 0.15rem; }
+
+main.content .latest .series { margin-bottom: 1rem; }
+
 // The newest article, at the top of the writing page.
 .latest { margin-bottom: 2.6rem; }
 
@@ -418,7 +442,7 @@ main.content table { font-size: 0.86rem; }
 
 // A wide table or equation scrolls inside its own box, not the page.
 main.content table { display: block; overflow-x: auto; border: 0; --bs-table-striped-bg: transparent; }
-mjx-container[display="true"], .katex-display, .math.display { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
+.math.display { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
 
 code, pre { font-size: 0.78rem; }
 
@@ -450,6 +474,36 @@ pre.sourceCode code span {
 
 .portrait { float: right; width: 8rem; margin: 0.3rem 0 1rem 1.5rem; }
 .app-icon { float: right; width: 4rem; margin: 0.3rem 0 1rem 1.5rem; }
+
+// ------------------------------------------------------------ email form and feeds
+
+main.content .subscribe {
+  margin: 2.4rem 0 0;
+  padding-top: 0.9rem;
+  border-top: 1px solid $rule;
+  font-family: $mono;
+  font-size: 0.75rem;
+  color: $muted;
+}
+
+// The element that SendRSS's script adds, inside a wrapper. The form is in a shadow root, so only
+// its font and these variables can be set here; the text, icon, sizes and
+// corners are set in the SendRSS dashboard.
+.subscribe > div > div {
+  --sr-bg: transparent;
+  --sr-text: #{$ink};
+  --sr-muted: #{$muted};
+  --sr-in-bg: transparent;
+  --sr-in-border: #{$muted};
+  --sr-btn-bg: #{$link};
+  --sr-btn-text: #{$paper};
+  // Cancels the form's own 10px padding, to line it up with the text.
+  width: calc(100% + 20px);
+  margin: -10px -10px 0;
+  font-family: $serif;
+}
+
+.subscribe p { margin: 0; }
 
 // ------------------------------------------------------------ footer
 
@@ -493,4 +547,5 @@ pre.sourceCode code span {
   .navbar .navbar-brand-logo img { width: 3.4rem; }
   .articles li { grid-template-columns: 3.9rem minmax(0, 1fr); }
   .portrait { width: 6rem; }
+  .math.display { font-size: 0.88em; }
 }

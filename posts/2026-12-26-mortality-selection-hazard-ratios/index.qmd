@@ -2,7 +2,7 @@
 title: "Arm-Dependent Mortality Selection and Hazard Ratios in Randomized Clinical Trials of Heterogeneous Diseases"
 date: 2026-12-26
 series: "Notes on Clinical Trial Design"
-description: "In diseases with heterogeneous progression rates, the distribution of fast and slow progressors changes over time. Drugs that increase survival interact with this mortality selection to inflate hazard ratios. Here, I show that measuring survival time benefit directly in an AFT model is invariant to heterogeneity."
+description: "Summary: In heterogeneous diseases, the composition of the surviving population changes over time. Effective treatments alter this process of mortality selection relative to placebo, such that hazard ratios can differ between populations despite being balanced on enrollment. I investigate this phenomenon using a simple survival model and show that directly estimated treatment effect on survival time is invariant under population heterogeneity in an AFT model."
 description-meta: "In heterogeneous diseases, drugs that increase survival interact with mortality selection to inflate hazard ratios. Survival time benefit in an AFT model does not."
 keywords: [hazard ratio, accelerated failure time model, frailty, survivor bias, mortality selection, survival analysis, randomized clinical trials, disease heterogeneity]
 image: hazard_ratios.png
@@ -22,39 +22,51 @@ crossref:
   title-delim: "."
 ---
 
-In the simplest case of a clinical trial, eligible patients are randomized into either a placebo or an active arm. Each patient's survival time is measured from enrollment or is censored, and these data are used to fit a survival distribution for each arm. Clinicians can then test whether expected survival differs between arms, and often report a hazard ratio ("HR") as a measure of the drug's efficacy.
+Consider two clinical trials of the same drug in populations that differ in their degree of disease heterogeneity. Suppose that the drug doubles survival time for every patient, regardless of their underlying disease characteristics. Would we expect the two trials to report the same hazard ratio (HR)?
 
-This process works well for diseases where patients all follow the **same** disease process. That is, patients share the same hazard function and variance in survival time comes from randomness in when death occurs (@eq-homogeneous).
+## Disease Heterogeneity
+
+Take a fatal disease in which mortality risk increases exponentially with time. In a homogeneous population, all patients share the same hazard function.
 
 $$
 h(t) = e^{a + bt}
 $$ {#eq-homogeneous}
 
-Heterogeneity is variation in the underlying processes governing disease progression. This means that patients do not share the same hazard anymore. In @eq-heterogeneous, the hazard is now conditional on a given patient's disease process $z$, hereafter referred to as *frailty*, literally indicating that they are following *their own unique hazard trajectory*.
+Patients nevertheless die at different times because death is a stochastic event. Heterogeneity introduces an additional source of variability. Instead of assuming a shared hazard function, each patient differs in their underlying mortality risk. 
+
+In @eq-heterogeneous, we can incorporate that heterogeneity into our model using a latent variable $Z$, referred to as *frailty*. Since each patient has their own $z$, they are literally following *their own unique hazard trajectory*.
 
 $$
 h(t|z) = e^{a+bt+cz}
 $$ {#eq-heterogeneous}
 
-Visualizing @eq-heterogeneous below shows each case. Setting $c=0$ in @eq-heterogeneous recovers @eq-homogeneous, and we can see that all patients follow the same hazard function with variance in their actual time of death. For $c \in \{0.5,1.0,2.0\}$, we see that patients with different frailties form unique survival distributions.
+We assume that $Z \sim N(0,1)$ with $c$ controlling the degree to which frailty influences mortality risk. Setting $c = 0$ recovers the homogeneous model.
 
-![Conditional survival probability distributions for fixed frailties (5th, median, 95th) at different amounts of heterogeneity $c$.](survival_curves.png){#fig-conditional-survival .on-paper fig-alt="Four panels of survival probability against time in days, for c = 0, 0.5, 1 and 2, each with curves for the 5th, 50th and 95th frailty percentiles. The curves coincide at c = 0 and spread further apart as c grows."}
+![Conditional survival probability distributions for fixed frailties (5th, median, 95th) at different amounts of heterogeneity $c$.](survival_curves.svg){#fig-conditional-survival .on-paper fig-alt="Four panels of survival probability against time in days, for c = 0, 0.5, 1 and 2, each with curves for the 5th, 50th and 95th frailty percentiles. The curves coincide at c = 0 and spread further apart as c grows."}
 
-It must be stated clearly that highly variable survival is not a requirement for a heterogeneous population, as the law of total variance shows (@eq-total-variance). The second term is $0$ when $c=0$ and the first term can be as large as it wants to be.
+An important distinction is that highly variable survival times do not necessitate heterogeneous disease, as defined here. The law of total variance (@eq-total-variance) separates these two sources of variability.
 
 $$
 \operatorname{Var}(T) = \underbrace{E[\operatorname{Var}(T\mid Z)]}_{\text{stochastic variability in survival time}} + \underbrace{\operatorname{Var}(E[T\mid Z])}_{\text{disease process heterogeneity}}
 $$ {#eq-total-variance}
 
-@eq-total-variance implies that it is typically difficult or impossible to identify a heterogeneous population without longitudinal data or a known hazard curve. To study the behavior of clinical models of heterogeneous diseases, let's make the following assumptions:
+![The two terms of @eq-total-variance without ($c=0$) and with ($c=1$) heterogeneity. Curves show $p(t\mid z)$ and dots mark $E[T\mid Z=z]$. Bars span $\pm 1$ standard deviation, the square root of the corresponding variance.](total_variance.svg){#fig-total-variance .on-paper .wrap fig-alt="Two panels of survival time distributions for z = -1, 0 and 1. At c = 0 the three distributions and their means coincide, so Var(E[T|Z]) is zero while E[Var(T|Z)] is not. At c = 1 the means separate, and both terms are of similar size."}
 
-1. Fatal disease with exponentially increasing hazard (Gompertz).
-2. Fixed latent frailty $Z \sim N(0,1)$, with effect size $c\geq 0$.
-3. Randomization ensures identical baseline frailty distributions in expectation.
-4. Treatment immediately multiplies survival time by $\beta > 1$, regardless of frailty.
-5. No competing risks or censoring.
+The second term vanishes when $c = 0$, but the first term may still be substantial. Without knowledge of the underlying hazard function, it is difficult to distinguish these sources of variability from survival data alone without longitudinal data.
 
-## Model Definition
+From here on, I work with the following assumptions:
+
+1. Individual mortality hazards follow a common baseline hazard function, scaled by a positive, patient-specific, time-invariant factor (frailty).
+2. Patient frailty is fixed and positive. In this example, frailty equals $e^{cz}$ with $z$ drawn from $Z\sim N(0,1)$.
+3. Randomization balances baseline frailty distributions in expectation.
+4. Treatment immediately multiplies survival time by $\beta>1$, independent of frailty.
+5. There are no competing risks or censoring.
+
+Although I use a Gompertz baseline hazard throughout the analysis, the analytical results hold for any valid baseline hazard function, including a constant hazard.
+
+## Marginal Survival
+
+In a clinical trial, individual frailty is generally unknown. What we observe is survival across a population of patients with different underlying mortality risks (in the absence of longitudinal progression data).
 
 ::: {.derivation summary="Mathematical details"}
 $$
@@ -65,95 +77,135 @@ $$
 H_0(t\mid z)
 =\int_0^t h_0(t\mid z)\,dt
 =\int_0^t e^{a+bt+cz}\,dt
+=\frac{e^{a+cz}}{b}\left(e^{bt}-1\right)
 $$ {#eq-cumulative}
+:::
 
+Given the conditional survival distribution
 $$
 S_0(t|z) = e^{-H_0(t|z)}
 $$ {#eq-survival}
-:::
 
-Instantaneous hazard ([-@eq-hazard]), cumulative hazard ([-@eq-cumulative]), and survival probability ([-@eq-survival]) are sufficient to produce the plots shown thus far. Each curve shown in @fig-conditional-survival is for a particular frailty $z$. However, patient frailty $z$ is latent. Further, what is desired for a clinical trial readout is the marginal survival probability.
-
-## Marginal Survival
-
-To average over the effect of $z$ on $S(t)$, we marginalize out the variable via integration. Computationally, this was performed via quadrature using Simpson's method.
-
+The population survival distribution can be calculated by averaging over the possible values of $Z$ weighted by their probability $\phi(z)$ where $\phi$ is the normal pdf.
 $$
 S_{\mathrm{pop}}(t)=\int S_0(t\mid z)\phi(z)\,dz
-$$
+$$ {#eq-marginal-survival}
 
-![Marginal survival probability distributions from homogeneous $c=0$ to highly heterogeneous populations $c=2$.](population_survival.png){#fig-population-survival .on-paper fig-alt="Population survival against time in days for c = 0, 0.5, 1 and 2. The curves for small c lie close together; the c = 2 curve falls faster at first and has a much longer tail."}
+![Marginal survival probability (left) and population hazard on a log scale (right) from homogeneous $c=0$ to highly heterogeneous populations $c=2$.](population_survival.svg){#fig-population-survival .on-paper fig-alt="Two panels against time in days, for c = 0, 0.5, 1 and 2. Left: population survival, which falls faster at first and more slowly later as c grows. Right: population hazard on a log scale, a straight rising line at c = 0 and flatter as c grows."}
 
-What is essential to take away from this plot is that relatively small amounts of heterogeneity do not cause substantial divergence from the homogeneous (lightest blue) population. However, when heterogeneity is large, the resulting survival distribution differs substantially in shape and tail behavior.
+Survival probability declines more rapidly in a heterogeneous population than in a homogeneous one initially, but the decline slows over time, resulting in higher late survival. Patients with high frailty die earlier, progressively reducing the mean frailty of the surviving population (@fig-population-survival).
 
 ## Survival Benefit via Accelerated Failure Time Models (AFT)
 
-Rather than assuming proportional hazards between arms in a trial, an increasingly common method is to estimate treatment effect on the scale actually measured in the clinic, i.e. time.  We assume that treatment multiplies survival time by a constant factor $\beta$, independent of patient frailty.
+An AFT model estimates a controlled treatment effect, $\beta$, on survival and assumes a drug acts by multiplying the survival time of treated patients $T_1 = \beta T_0$. Holding $\beta$ constant while varying heterogeneity $c$ in the model allows us to investigate whether the reported hazard ratio reflects the same underlying treatment effect across heterogeneous populations.
 
 ::: {.derivation}
 Using $T_1 = \beta T_0$:
 
 $$
-S_1(t|z) = S_0\left({t}/{\beta}|z\right)
+\begin{aligned}
+S_1(t|z) &= P(\beta T_0 > t\mid z) \\
+&= P(T_0 > t/\beta\mid z) \\
+&= S_0\left({t}/{\beta}|z\right)
+\end{aligned}
 $$
 
 $$
-h_1(t|z) = \frac{h_0\left(t/\beta |z\right)}{\beta}
+\begin{aligned}
+h_1(t|z) &= -\frac{d}{dt}\log S_1(t|z) \\
+&= -\frac{d}{dt}\log S_0\left(t/\beta|z\right) \\
+&= \frac{h_0\left(t/\beta |z\right)}{\beta}
+\end{aligned}
 $$
 
-as well as the conditional hazard ratio
-
 $$
-\text{HR}_{\text{cond}}(t)=\frac{1}{\beta}e^{-bt\left(1 - 1/\beta\right)}
-$$
-:::
-
-Neatly, we can show that the primary benefit of the AFT is retained even after marginalizing over the population frailty.
-
-::: {.derivation}
-$$
-S_{\text{pop},1}(t) = S_{\text{pop},0}(t/\beta)
-$$
-:::
-
-$$
-Q_1(p) = \beta Q_0(p)
-$$
-
-All quantiles simply scale by $\beta$. This effect is visualized in @fig-treatment-survival, where the time $t$ at which a proportion $p$ of patients remains alive is scaled precisely by $\beta$ no matter how extremely heterogeneous the population becomes with increasing $c$.
-
-![Survival time rescaling holds for marginal survival distributions.](treatment_survival.png){#fig-treatment-survival .on-paper fig-alt="Four panels of population survival for placebo and treatment, for c = 0, 0.5, 1 and 2. In every panel the treatment median is twice the placebo median, from 42.5 against 21.2 days at c = 0 to 38.7 against 19.3 days at c = 2."}
-
-## Survival Frailty Distribution from Bayes' Theorem
-
-The probability distribution of frailty conditional on survival to time $t$ can be easily derived from quantities we already have.
-
-$$
-p\left(z|T > t\right)= \frac{S_0(t|z)\phi(z)}{S_{\text{pop}}(t)}
-$$
-
-From this, we can quickly calculate the expected frailty $E[Z|T > t]$.
-
-::: {.derivation}
-$$
-E[f(Z)\mid T>t]
-=\frac{\int f(z)S_0(t\mid z)\phi(z)\,dz}
-{S_{\mathrm{pop}}(t)}
+\begin{aligned}
+\text{HR}_{\text{cond}}(t) &= \frac{h_1(t|z)}{h_0(t|z)} \\
+&= \frac{1}{\beta}\frac{e^{a+bt/\beta+cz}}{e^{a+bt+cz}} \\
+&= \frac{1}{\beta}e^{-bt\left(1 - 1/\beta\right)}
+\end{aligned}
 $$
 :::
 
-## Arm-Dependent Mortality Selection Over Time and Inflated Marginal Hazard Ratios
 
-![Patients with fast progression die faster than slow progressors, which in combination with the effect of the drug leads to diverging frailty distributions over time.](survivor_frailty.png){#fig-survivor-frailty .on-paper fig-alt="Four panels of the mean frailty of survivors over time for placebo and treatment. At c = 0 both arms stay at zero. For larger c both decline, and the placebo arm declines faster."}
+## Frailty Amongst Survivors
 
-Finally, we can show that the marginal hazard ratio $\text{HR}_{\text{marg}}$ will always be greater than or equal to the conditional hazard ratio (hazard ratio conditioned on frailty) $\text{HR}_{\text{cond}}$ for beneficial treatment.
+As time progresses, mortality selection occurs in heterogeneous populations because patients have different risk at equal time. Frailty is balanced between arms by randomization in expectation, so $E[Z \mid T_0 > 0] = E[Z \mid T_1 > 0] = 0$. However, frailty distributions diverge as the trial progresses, with $E[Z \mid T_0 > t] \leq E[Z \mid T_1 > t]$ for beneficial treatment. Hazard ratios compare instantaneous mortality risk between the surviving populations in each arm. Differential mortality selection can therefore affect the hazard ratio without any difference in underlying treatment efficacy.
 
-We can use the population hazard to derive an expression showing that differential mortality selection increases the marginal hazard ratio relative to the conditional hazard ratio.
+Using Bayes' Theorem, we can derive the distribution of frailty among survivors in either trial arm $i \in \{0,1\}$ where $i = 0$ indicates placebo and $i = 1$ indicates treatment.
+$$
+p(z\mid T_i>t) =\frac{S_i(t\mid z)\phi(z)}{S_{\mathrm{pop},i}(t)}.
+$$
+
+This also makes the subsequent derivation of $E[f(Z)\mid T_i>t]$ applicable to both arms without duplicating the mathematics.
 
 ::: {.derivation}
 $$
+\begin{aligned}
+E[f(Z)\mid T_i>t]
+&=\int f(z)\,p(z\mid T_i>t)\,dz \\
+&=\frac{\int f(z)S_i(t\mid z)\phi(z)\,dz}
+{S_{\mathrm{pop},i}(t)}
+\end{aligned}
+$$
+
+$$
+E[Z\mid T_i>t]
+=\frac{\int z\,S_i(t\mid z)\phi(z)\,dz}
+{S_{\mathrm{pop},i}(t)}
+$$
+:::
+
+
+![Patients with high mortality risk die faster than those with low mortality risk, which in combination with the effect of the drug leads to diverging frailty distributions over time.](survivor_frailty.svg){#fig-survivor-frailty .on-paper fig-alt="Four panels of the mean frailty of survivors over time for placebo and treatment. At c = 0 both arms stay at zero. For larger c both decline, and the placebo arm declines faster."}
+
+@fig-survivor-frailty shows that mortality selection acts differently in the two trial arms. As heterogeneity increases, the treatment arm retains survivors with progressively higher mean frailty than the placebo arm, and this difference grows over time. Therefore, despite initial frailty being balanced by randomization, the surviving populations become increasingly different as the trial progresses.
+
+## Are Hazard Ratios Consistent Across Heterogeneous Populations?
+At this point, we are fairly deep in the weeds of the mathematics of clinical trial analysis. In a homogeneous population, the conditional hazard (@eq-hazard) describes both the individual and the population. In a heterogeneous population, the conditional hazard ratio only compares patients matched on frailty, and for the population we've established that the expected frailty of survivors in the two trial arms diverges over time. To calculate the marginal hazard ratio, we must derive the population hazard $h_{\text{pop}}$.
+
+The marginal hazard ratio can be decomposed into two components (@eq-populationhazardratio).
+
+::: {.derivation}
+$$
+\begin{aligned}
 h_{\mathrm{pop},0}(t)
-=E[h_0(t\mid Z)\mid T_0>t]
+&=-\frac{d}{dt}\log S_{\mathrm{pop},0}(t) \\
+&=\frac{\int h_0(t\mid z)S_0(t\mid z)\phi(z)\,dz}
+{S_{\mathrm{pop},0}(t)} \\
+&=E[h_0(t\mid Z)\mid T_0>t] \\
+&=e^{a+bt}E[e^{cZ}\mid T_0>t]
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+h_{\mathrm{pop},1}(t)
+&=-\frac{d}{dt}\log S_{\mathrm{pop},0}(t/\beta) \\
+&=\frac{h_{\mathrm{pop},0}(t/\beta)}{\beta} \\
+&=\frac{1}{\beta}e^{a+bt/\beta}E[e^{cZ}\mid T_0>t/\beta]
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+\mathrm{HR}_{\mathrm{marg}}(t)
+&=\frac{h_{\mathrm{pop},1}(t)}{h_{\mathrm{pop},0}(t)} \\
+&=\frac{1}{\beta}e^{-bt\left(1-1/\beta\right)}
+\frac{E[e^{cZ}\mid T_0>t/\beta]}
+{E[e^{cZ}\mid T_0>t]}
+\end{aligned}
+$$
+
+$$
+\frac{d}{dt}E[e^{cZ}\mid T_0>t]
+=-e^{a+bt}\operatorname{Var}(e^{cZ}\mid T_0>t)\leq 0
+$$
+
+$$
+t/\beta<t
+\implies
+E[e^{cZ}\mid T_0>t/\beta]\geq E[e^{cZ}\mid T_0>t]
 $$
 :::
 
@@ -166,13 +218,15 @@ $$
 \frac{E[e^{cZ}\mid T_0>t/\beta]}
 {E[e^{cZ}\mid T_0>t]}
 }_{\text{Differential mortality selection}}
-$$
+$$ {#eq-populationhazardratio}
+
+@eq-populationhazardratio shows that, for any point in the trial after enrollment ($t>0$), heterogeneity ($c>0$) and a beneficial treatment effect ($\beta>1$) are jointly necessary and sufficient for the marginal hazard ratio to strictly exceed the conditional hazard ratio. Since $\text{HR}_{\text{marg}} = \text{HR}_{\text{cond}}$ otherwise, we conclude that differential mortality selection increases the reported marginal hazard ratio. Clinically, when efficacy is measured by the hazard ratio, the drug will appear less effective for the population than it is for any individual patient (@fig-hazard-ratios, @tbl-hazard-ratios).
 
 $$
 \mathrm{HR}_{\mathrm{marg}}\geq\mathrm{HR}_{\mathrm{cond}}
-$$
+$$ {#eq-margeqcond}
 
-![Conditional and marginal hazard ratios over time, illustrating that increased heterogeneity leads to inflated hazard ratios.](hazard_ratios.png){#fig-hazard-ratios .on-paper fig-alt="Four panels of marginal and conditional hazard ratios over time, for c = 0, 0.5, 1 and 2. They coincide at c = 0. The conditional ratio is the same in every panel, while the marginal ratio lies further above it as c grows."}
+![Conditional and marginal hazard ratios over time, calculated from the model, illustrating that increased heterogeneity leads to inflated marginal hazard ratios.](hazard_ratios.svg){#fig-hazard-ratios .on-paper fig-alt="Four panels of marginal and conditional hazard ratios over time, for c = 0, 0.5, 1 and 2. They coincide at c = 0. The conditional ratio is the same in every panel, while the marginal ratio lies further above it as c grows."}
 
 | Frailty effect (c) | Conditional HR | Marginal HR |
 | ------------------ | -------------- | ----------- |
@@ -181,11 +235,46 @@ $$
 | 1.0                | 0.068          | 0.26        |
 | 2.0                | 0.068          | 0.34        |
 
-: Illustrative example of how increasing heterogeneity inflates estimates of the HR over the patient population. {#tbl-hazard-ratios}
+: Illustrative example of how increasing heterogeneity inflates the marginal HR of the patient population, evaluated at day 80 with $\beta=2$. Both HRs are calculated from the model, not statistically estimated from trial data. {#tbl-hazard-ratios}
+
+These numerical results suggest that as $c$ increases, the gap between conditional and marginal HRs grows for fixed $t$ and $\beta$. In diseases with substantial heterogeneity, this could make an otherwise efficacious therapy appear less promising and potentially not worth pursuing.
+
+## Are Survival Time Ratios Consistent Across Heterogeneous Populations?
+
+![Survival time rescaling holds for marginal survival distributions.](treatment_survival.svg){#fig-treatment-survival .on-paper fig-alt="Four panels of population survival for placebo and treatment, for c = 0, 0.5, 1 and 2. In every panel the treatment median is twice the placebo median, from 42.5 against 21.2 days at c = 0 to 38.7 against 19.3 days at c = 2. Times at 50% survival are approximated using root finding."}
+
+In contrast to hazard ratios, survival time ratios offer an intuitive measure of treatment benefit for clinicians and patients.
+
+Let $Q_i(p)$ be the time at which a proportion $p$ of patients in arm $i$ remains alive, so that $S_{\text{pop},i}\left(Q_i(p)\right) = p$. @eq-survratio demonstrates that population and individual survival time ratios are identical regardless of population heterogeneity, and that both precisely equal the treatment effect $\beta$ (@fig-treatment-survival). Crucially, the issue with hazard ratios is not that of a small sample. It is intrinsic to the relationship between hazard and mortality selection. Under our AFT assumption, survival time ratios provide trial sponsors, clinicians, and patients with a measure of treatment benefit that has the same interpretation at both the population and individual levels, regardless of disease heterogeneity.
+
+::: {.derivation}
+$$
+\begin{aligned}
+S_{\text{pop},1}(t) &= \int S_1(t\mid z)\phi(z)\,dz \\
+&= \int S_0(t/\beta\mid z)\phi(z)\,dz \\
+&= S_{\text{pop},0}(t/\beta)
+\end{aligned}
+$$
+
+$$
+S_{\text{pop},1}\left(\beta Q_0(p)\right) = S_{\text{pop},0}\left(Q_0(p)\right) = p
+$$
+:::
+
+$$
+\underbrace{\frac{Q_1(p)}{Q_0(p)}}_{\text{Population-level survival benefit}}
+=
+\underbrace{\frac{T_1}{T_0}}_{\text{Individual-level survival benefit}}
+=\beta.
+$$ {#eq-survratio}
 
 ## Discussion
 
-We have shown that marginal HRs are dependent on population heterogeneity, even when the underlying treatment effect is identical, because the composition of the surviving population differs between arms over time. This advocates for measuring survival time increase directly, which, under our AFT assumption, is invariant to population heterogeneity.
+We've found that heterogeneous diseases behave in surprisingly unintuitive ways. As time advances, patients with high mortality risk drop out of the surviving population faster than those with lower mortality risk, altering the population as a whole. Under fairly practical assumptions, marginal hazard ratios for the population are inflated compared to conditional hazard ratios between patients of matched frailty (@eq-margeqcond). Clinically, a treatment that works for each patient in a population appears less efficacious for the population as a whole. Survival time ratios under the AFT $T_1 = \beta T_0$ assumption provide a consistent interpretation between individuals and the study population.
+
+Importantly, the invariance of survival time ratios to population heterogeneity holds under weaker assumptions than our result concerning hazard ratio inflation. The latter was derived from a multiplicative frailty model, ie the hazard function can be decomposed to $h(t|z) = f(t)g(z)$. The former requires no assumptions about the underlying hazard function or how disease heterogeneity influences it.
+
+These results rest on the validity of the AFT assumption. While estimating a common treatment effect $\beta$ is standard practice, individual treatment effects may vary, in which case invariance across populations is no longer guaranteed. Almost as a mirror reflection of this work, observing constant survival time ratios in a population does not establish that individual treatment effects are homogeneous. Regardless, the work presented here reflects fairly common and practical modeling decisions. As the aphorism goes, while all models are wrong, some are useful.
 
 ## Code
 

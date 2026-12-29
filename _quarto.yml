@@ -4,6 +4,8 @@ project:
   render:
     - "*.qmd"
     - "posts/**/*.qmd"
+    - "feeds/*.qmd"
+    - "series/*.qmd"
     - "!archive/01-energy-landscapes/"
   resources:
     - "assets/**"
@@ -13,6 +15,22 @@ project:
 engines: [julia]
 
 author: "Dan Sprague"
+
+# Feeds and the email form, used by partials/readership.lua.
+readership:
+  # The id of the SendRSS widget. The form is hidden while this is empty.
+  sendrss: cmy7ltvmq004cvfcy51glx0rw
+  feeds:
+    - label: all articles
+      title: "From First Principles"
+      href: /index.xml
+    - label: statistical modeling
+      title: "From First Principles: Statistical modeling"
+      href: /feeds/statistical-modeling.xml
+
+filters:
+  - path: partials/readership.lua
+    at: pre-ast
 
 website:
   # site-url drives the RSS feed, sitemap.xml, canonical links and social
@@ -54,6 +72,17 @@ website:
 format:
   html:
     canonical-url: true
+    # Break equations that are wider than the screen over several lines. Some
+    # browsers cannot measure a closed derivation, so it is laid out again on opening.
+    include-in-header:
+      - text: |
+          <script>
+          window.MathJax = { output: { displayOverflow: "linebreak" } };
+          document.addEventListener("toggle", (event) => {
+            if (event.target.matches(".derivation[open]"))
+              window.MathJax.startup?.document?.rerender(MathJax._.core.MathItem.STATE.METRICS);
+          }, true);
+          </script>
     theme: [styles.scss, article.scss]
     highlight-style: arrow
     toc: true

@@ -17,14 +17,15 @@ listing:
   # readers nor email clients can typeset.
   feed:
     type: partial
+subscribe: true
 toc: false
 code-tools: false
 body-classes: home
 ---
 
-Hello, I'm Dan. This site is where I take problems that interest me, however small, and work through them from first principles. It is also a statement of value that human understanding still matters.
+Hello, I'm Dan. This site is where I take problems that interest me, however small, and work through them from first principles. It also reflects my belief that there is intrinsic value in understanding how things work.
 
-"What I cannot build, I do not understand" - Richard Feynman
+What I cannot build, I do not understand - Richard Feynman
 
 ## Writing {#writing}
 

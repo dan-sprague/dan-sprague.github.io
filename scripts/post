@@ -1,0 +1,144 @@
+#!/usr/bin/env sh
+# Starts, lists, publishes and updates articles. See "Publishing an article" in README.md.
+set -eu
+
+cd "$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
+
+usage() {
+    echo 'usage: scripts/post new <slug> "<title>"   start a draft
+       scripts/post drafts                   list the drafts
+       scripts/post preview <slug>           show a draft in the browser
+       scripts/post publish <slug>           date it today, build, commit and push
+       scripts/post update <slug>            build, commit and push changes to a published post' >&2
+    exit 1
+}
+
+fail() { echo "$1" >&2; exit 1; }
+
+front_matter() { awk '/^---[[:space:]]*$/ { if (++n == 2) exit; next } n == 1' "$1"; }
+is_draft() { front_matter "$1" | grep -q '^draft: *true *$'; }
+title_of() { front_matter "$1" | sed -n 's/^title: *//p' | sed -e 's/^"\(.*\)"$/\1/' -e 's/\\"/"/g'; }
+
+new() {
+    [ $# -eq 2 ] || usage
+    case $1 in *[!a-z0-9-]*|"") fail "The slug can only have lowercase letters, digits and hyphens." ;; esac
+    today=$(date +%F)
+    dir="posts/$today-$1"
+    [ ! -e "$dir" ] || fail "$dir already exists."
+    mkdir "$dir"
+    title=$(printf '%s' "$2" | sed 's/[\\"]/\\&/g')
+    cat > "$dir/index.qmd" <<EOF
+---
+title: "$title"
+date: $today
+draft: true
+description: ""
+categories:
+  - Statistical modeling
+---
+
+EOF
+    echo "$dir/index.qmd"
+}
+
+drafts() {
+    for file in posts/*/index.qmd; do
+        if is_draft "$file"; then echo "$(basename "$(dirname "$file")"): $(title_of "$file")"; fi
+    done
+}
+
+# Sets file, dir and name from a slug, with or without its date.
+find_post() {
+    [ $# -eq 1 ] || usage
+    set -- posts/"$1"/index.qmd posts/????-??-??-"$1"/index.qmd
+    file=
+    for f in "$@"; do if [ -f "$f" ]; then file=$f; fi; done
+    [ -n "$file" ] || fail "No such post. They are the folders in posts/."
+    dir=$(dirname "$file")
+    name=$(basename "$dir")
+}
+
+find_draft() {
+    find_post "$@"
+    is_draft "$file" || fail "$name is not a draft. To publish changes to it: scripts/post update $name"
+}
+
+preview() {
+    find_draft "$@"
+    # Without this Quarto opens a draft as a blank page.
+    exec sh scripts/quarto preview "$file" -M draft-mode:visible
+}
+
+check_repository() {
+    front_matter "$file" | grep -q '^description: *"*[^" ]' || fail "$name needs a description."
+    [ "$(git branch --show-current)" = main ] || fail "Switch to main first."
+    git diff --cached --quiet || fail "Commit or unstage the staged changes first."
+    git fetch --quiet origin main
+    [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ] ||
+        fail "main and origin/main differ. Pull or push first, so that only this post is published."
+}
+
+publish() {
+    find_draft "$@"
+    check_repository
+
+    # Until the commit is made, any way out puts the draft back.
+    backup=$(mktemp)
+    cp "$file" "$backup"
+    trap 'git reset --quiet; cp "$backup" "$file"; rm -f "$backup"; echo "Not published. $name is still a draft." >&2' EXIT
+    trap 'exit 1' INT TERM
+
+    awk -v today="$(date +%F)" '
+        /^---[[:space:]]*$/ { n++ }
+        n == 1 && /^draft:/ { next }
+        n == 1 && /^date:/ { print "date: " today; next }
+        { print }' "$backup" > "$file"
+
+    release Publish
+    rm -f "$backup"
+}
+
+update() {
+    find_post "$@"
+    ! is_draft "$file" || fail "$name is a draft. To publish it: scripts/post publish $name"
+    check_repository
+    [ -n "$(git status --porcelain -- "$dir")" ] || fail "$name has no changes to publish."
+
+    trap 'git reset --quiet; echo "Not published. Your changes to $name are still here." >&2' EXIT
+    trap 'exit 1' INT TERM
+    release Update
+}
+
+# Builds the site, asks, then commits the post and pushes it.
+release() {
+    # The whole site, so that the lists, feeds and stored results are checked too.
+    sh scripts/quarto render || fail "The site did not build. If a preview is running, stop it and try again."
+    grep -q "/posts/$name/" _site/index.xml || fail "$name is missing from the feed."
+
+    git add -- "$dir"
+    for f in "_freeze/posts/$name" _freeze/site_libs; do if [ -e "$f" ]; then git add -- "$f"; fi; done
+    echo
+    git diff --cached --stat
+    if [ -n "$(git status --porcelain | grep -v '^[AMDR]  ')" ]; then
+        echo
+        echo "Changed but not included, so the live site will be built without them:"
+        git status --short | grep -v '^[AMDR]  '
+    fi
+    echo
+    printf '%s "%s"? [y/N] ' "$1" "$(title_of "$file")"
+    read -r answer || answer=
+    case $answer in y|Y|yes) ;; *) exit 1 ;; esac
+
+    git commit --quiet -m "$1 $(title_of "$file")"
+    trap - EXIT INT TERM
+    git push origin main || fail "Committed but not pushed. Run: git push origin main"
+    echo "Live in a few minutes: $(sed -n 's/^ *site-url: *"\(.*\)"/\1/p' _quarto.yml)/posts/$name/"
+}
+
+[ $# -gt 0 ] || usage
+command=$1
+shift
+case $command in
+    new|drafts|preview|publish|update) "$command" "$@" ;;
+    *) usage ;;
+esac

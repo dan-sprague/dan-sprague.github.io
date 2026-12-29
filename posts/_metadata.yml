@@ -6,6 +6,9 @@ filters:
   - path: ../partials/caption-labels.lua
     at: post-render
 
+# The link back after following a reference to an equation, figure or table.
+include-after-body: ../partials/go-back.html
+
 # citation_* meta tags for Google Scholar and reference managers. The visible
 # citation is written by article.lua, so Quarto's own is off.
 citation:
@@ -13,3 +16,6 @@ citation:
   container-title: "From First Principles"
 google-scholar: true
 appendix-cite-as: false
+
+# The email form and feed links after the article.
+subscribe: true

@@ -33,6 +33,17 @@ main.content img.on-paper { mix-blend-mode: normal !important; }
 // They keep to the width of the text.
 main.content figure:has(img.on-paper) { max-width: $measure; }
 
+// A small figure marked .wrap has the text run beside it, where there is room.
+@media (min-width: 768px) {
+  main.content .quarto-float.wrap {
+    float: right;
+    width: 360px;
+    margin: 0.3rem 0 1rem 1.8rem;
+  }
+  main.content .quarto-float.wrap figure { margin: 0; }
+  main.content h2 { clear: both; }
+}
+
 main.content .post-nav {
   max-width: $measure;
   margin: 2.4rem 0 0;
@@ -44,11 +55,37 @@ main.content .post-nav {
 .post-nav p { display: flex; align-items: baseline; margin: 0 0 0.3rem; }
 
 .post-nav span {
-  flex: 0 0 5.5rem;
+  flex: 0 0 6.6rem;
   font-family: $mono;
   font-size: 0.75rem;
   color: $muted;
 }
+
+.go-back {
+  display: block;
+  margin: 0.4rem 0;
+  padding: 0.4rem 0.7rem;
+  border: 0;
+  background: $link;
+  font-family: $mono;
+  font-size: 0.8rem;
+  line-height: 1;
+  white-space: nowrap;
+  color: $paper;
+}
+
+.go-back[hidden] { display: none; }
+.go-back:hover { background: $ink; }
+
+// In the right margin, level with the target, where the margin is wide enough.
+@media (min-width: 1060px) {
+  .go-back {
+    position: absolute;
+    margin: 0.8rem 0 0 calc(#{$measure} + 1.2rem);
+  }
+}
+
+@media print { .go-back { display: none; } }
 
 .citation-links a, .citation-links button {
   margin-right: 1.2rem;

@@ -1,0 +1,22 @@
+---
+title: "Notes on Clinical Trial Design"
+description-meta: "Articles on From First Principles in the series Notes on Clinical Trial Design"
+# Every post with `series: "Notes on Clinical Trial Design"`, first part first.
+# The file is named after the series, so that its posts link here.
+listing:
+  id: articles
+  contents: "../posts/*/index.qmd"
+  include:
+    series: "Notes on Clinical Trial Design"
+  sort: "date"
+  date-format: "YYYY MMM DD"
+  template: ../partials/home-listing.ejs.md
+  sort-ui: false
+  filter-ui: false
+  max-description-length: 600
+toc: false
+code-tools: false
+---
+
+::: {#articles}
+:::
